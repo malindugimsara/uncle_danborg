@@ -9,44 +9,11 @@ require_once __DIR__ . '/includes/header.php';
 
 $services = get_main_services();
 $galleryPreview = array_slice(get_gallery_items(), 0, 6);
-
-$reviews = [
-    [
-        'name'     => 'Kasun & Dilani Perera',
-        'occasion' => 'Colombo',
-        'service'  => 'Wedding Tuxedo',
-        'photo'    => 'assets/images/customers/customer-1.jpg',
-        'quote'    => 'The fit on my wedding tuxedo was sharp from the first trial. Attention to shoulder drape and timely delivery made our big day effortless.',
-    ],
-    [
-        'name'     => 'Roshan Jayawardena',
-        'occasion' => 'Piliyandala',
-        'service'  => 'Custom 3-Piece Suit',
-        'photo'    => 'assets/images/gallery/tailored-suit.jpg',
-        'quote'    => 'Clean stitching, quality suiting fabric, and honest advice on styling. Truly the 1st Selection for bespoke menswear.',
-    ],
-    [
-        'name'     => 'Nadeesha Fernando',
-        'occasion' => 'Maharagama',
-        'service'  => 'Evening Wear Rental',
-        'photo'    => 'assets/images/gallery/formal-dress.jpg',
-        'quote'    => 'Rented an evening outfit at short notice—immaculate condition, tailored adjustments included, and warm, professional service.',
-    ],
-    [
-        'name'     => 'Shehan Wickramasinghe',
-        'occasion' => 'Moratuwa',
-        'service'  => 'Groom & Best Men',
-        'photo'    => 'assets/images/gallery/rental-suit.jpg',
-        'quote'    => 'Outfitted myself and four groomsmen in matching dinner jackets. Every suit was pressed, sized accurately, and looked crisp in photos.',
-    ],
-    [
-        'name'     => 'Dinesh Karunaratne',
-        'occasion' => 'Mount Lavinia',
-        'service'  => 'Corporate Blazers',
-        'photo'    => 'assets/images/services/tailoring.jpg',
-        'quote'    => 'Had two office blazers and trousers tailored—breathable fabric, neat lining, and a structured cut that stays comfortable all day.',
-    ],
-];
+$reviews = get_customer_reviews();
+$reviewCount = count($reviews);
+$avgReviewScore = $reviewCount > 0
+    ? array_sum(array_map(static fn(array $r): int => (int) ($r['rating'] ?? 5), $reviews)) / $reviewCount
+    : 5.0;
 ?>
 
 <!-- Hero 3-Slide Banner -->
@@ -144,7 +111,7 @@ $reviews = [
         </div>
 
         <div class="split-media">
-            <img src="assets/images/about-story.jpg" alt="Senior tailor inspecting a bespoke black jacket at Uncle Danborg workshop">
+            <img src="assets/images/about-story.webp" alt="Senior tailor inspecting a bespoke black jacket at Uncle Danborg workshop">
             <div class="split-media-badge">1st Selection Tailoring Studio &bull; Piliyandala</div>
         </div>
     </div>
@@ -250,14 +217,14 @@ $reviews = [
             </div>
 
             <div class="reviews-rating-box">
-                <div class="reviews-rating-score">4.9<span>/5</span></div>
+                <div class="reviews-rating-score"><?= number_format($avgReviewScore, 1) ?><span>/5</span></div>
                 <div>
-                    <div class="stars" aria-label="5 out of 5 stars">
+                    <div class="stars" aria-label="<?= number_format($avgReviewScore, 1) ?> out of 5 stars">
                         <?php for ($i = 0; $i < 5; $i++): ?>
                             <?= svg_icon('star', 'icon') ?>
                         <?php endfor; ?>
                     </div>
-                    <span class="reviews-rating-meta">Client Satisfaction &bull; 5 Featured Reviews</span>
+                    <span class="reviews-rating-meta">Client Satisfaction &bull; <?= $reviewCount ?> Featured Review<?= $reviewCount === 1 ? '' : 's' ?></span>
                 </div>
             </div>
         </div>
@@ -266,6 +233,7 @@ $reviews = [
             <div class="reviews-viewport">
                 <div class="reviews-track">
                     <?php foreach ($reviews as $index => $review): ?>
+                        <?php $ratingStars = max(1, min(5, (int) ($review['rating'] ?? 5))); ?>
                         <div class="review-slide">
                             <article class="review-card">
                                 <span class="review-quote-mark" aria-hidden="true">&ldquo;</span>
@@ -276,14 +244,16 @@ $reviews = [
                                     </span>
                                     <span class="review-tag"><?= e($review['service']) ?></span>
                                 </div>
-                                <div class="stars" aria-label="5 out of 5 stars">
-                                    <?php for ($i = 0; $i < 5; $i++): ?>
+                                <div class="stars" aria-label="<?= $ratingStars ?> out of 5 stars">
+                                    <?php for ($i = 0; $i < $ratingStars; $i++): ?>
                                         <?= svg_icon('star', 'icon') ?>
                                     <?php endfor; ?>
                                 </div>
                                 <p class="review-quote">&ldquo;<?= e($review['quote']) ?>&rdquo;</p>
                                 <div class="review-author">
-                                    <img src="<?= e($review['photo']) ?>" alt="<?= e($review['name']) ?>" class="review-avatar">
+                                    <span class="review-avatar review-avatar-initial" aria-hidden="true">
+                                        <?= e(strtoupper(substr(trim($review['name']), 0, 1))) ?>
+                                    </span>
                                     <div>
                                         <strong><?= e($review['name']) ?></strong>
                                         <span><?= e($review['occasion']) ?></span>

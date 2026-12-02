@@ -41,9 +41,13 @@ require __DIR__ . '/includes/page-banner.php';
         </div>
 
         <div class="post-content reveal">
-            <?php foreach ($post['content'] as $paragraph): ?>
-                <p><?= e($paragraph) ?></p>
-            <?php endforeach; ?>
+            <?php if (!empty($post['contentHtml'])): ?>
+                <?= sanitize_blog_html($post['contentHtml']) ?>
+            <?php else: ?>
+                <?php foreach ($post['content'] as $paragraph): ?>
+                    <p><?= e($paragraph) ?></p>
+                <?php endforeach; ?>
+            <?php endif; ?>
         </div>
 
         <?php if (!empty($post['highlights'])): ?>

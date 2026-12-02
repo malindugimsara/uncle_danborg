@@ -7,6 +7,114 @@
  * image files inside assets/images/ (or updating paths below).
  */
 
+/**
+ * Load key=value pairs from the project .env file into $_ENV / getenv (once).
+ */
+function load_env_file(string $path): void
+{
+    static $loaded = false;
+    if ($loaded || !is_file($path) || !is_readable($path)) {
+        return;
+    }
+    $loaded = true;
+
+    $lines = file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    if ($lines === false) {
+        return;
+    }
+
+    foreach ($lines as $line) {
+        $trimmed = trim($line);
+        if ($trimmed === '' || str_starts_with($trimmed, '#') || !str_contains($trimmed, '=')) {
+            continue;
+        }
+        [$name, $value] = explode('=', $trimmed, 2);
+        $name  = trim($name);
+        $value = trim($value);
+        if (
+            strlen($value) >= 2 &&
+            (($value[0] === '"' && $value[-1] === '"') || ($value[0] === "'" && $value[-1] === "'"))
+        ) {
+            $value = substr($value, 1, -1);
+        }
+        if ($name !== '' && !array_key_exists($name, $_ENV)) {
+            $_ENV[$name]    = $value;
+            $_SERVER[$name] = $value;
+            putenv("$name=$value");
+        }
+    }
+}
+
+load_env_file(dirname(__DIR__) . '/.env');
+
+/**
+ * Read an environment variable with boolean string normalization and default fallback.
+ */
+function env(string $key, mixed $default = null): mixed
+{
+    $val = $_ENV[$key] ?? $_SERVER[$key] ?? getenv($key);
+    if ($val === false || $val === null || $val === '') {
+        return $default;
+    }
+    $lower = strtolower((string) $val);
+    return match ($lower) {
+        'true', '(true)'   => true,
+        'false', '(false)' => false,
+        'null', '(null)'   => null,
+        default            => $val,
+    };
+}
+
+/**
+ * Shared category map for both public blog filtering and the CMS blog manager.
+ */
+function get_blog_categories(): array
+{
+    return [
+        'tailoring' => 'Tailoring Tips',
+        'rental'    => 'Rental Guide',
+        'wedding'   => 'Wedding Style',
+        'style'     => 'Style & Care',
+    ];
+}
+
+/**
+ * Lazily obtain a shared PDO connection for public pages, returning null on failure
+ * so static fallback content keeps rendering if MySQL is temporarily unavailable.
+ */
+function get_db_connection(): ?PDO
+{
+    static $pdo = null;
+    static $attempted = false;
+
+    if ($attempted) {
+        return $pdo;
+    }
+    $attempted = true;
+
+    $host   = (string) env('DB_HOST', 'localhost');
+    $dbname = (string) env('DB_NAME', 'uncle_danborg');
+    $user   = (string) env('DB_USER', 'root');
+    $pass   = (string) env('DB_PASS', '');
+
+    try {
+        $pdo = new PDO(
+            "mysql:host={$host};dbname={$dbname};charset=utf8mb4",
+            $user,
+            $pass,
+            [
+                PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            ]
+        );
+    } catch (PDOException $e) {
+        error_log('Uncle Danborg DB Connection Error: ' . $e->getMessage());
+        $pdo = null;
+    }
+
+    return $pdo;
+}
+
 define('SITE_NAME', 'Uncle Danborg Tailoring (Pvt) Ltd');
 define('BRAND_SHORT', 'Uncle Danborg');
 define('BRAND_TAGLINE', 'Tailored Perfection, Every Time.');
@@ -208,9 +316,9 @@ function get_gallery_items(): array
 }
 
 /**
- * Tailoring & Style Journal articles (displayed on blog.php & post.php).
+ * Default editorial articles used for initial database seeding and offline fallback.
  */
-function get_blog_posts(): array
+function get_default_blog_posts(): array
 {
     return [
         [
@@ -349,14 +457,195 @@ function get_blog_posts(): array
 }
 
 /**
- * Look up a single blog post by slug.
+ * Normalize a blog_posts database row into the template shape used by blog.php & post.php.
+ */
+function format_blog_row(array $row): array
+{
+    $timestamp = !empty($row['created_at']) ? strtotime((string) $row['created_at']) : time();
+    if ($timestamp === false) {
+        $timestamp = time();
+    }
+
+    $highlights = [];
+    if (!empty($row['highlights'])) {
+        $decoded = json_decode((string) $row['highlights'], true);
+        if (is_array($decoded)) {
+            $highlights = array_values(array_filter(array_map('trim', $decoded), fn(string $v): bool => $v !== ''));
+        } else {
+            $lines = preg_split('/\r\n|\r|\n/', (string) $row['highlights']) ?: [];
+            $highlights = array_values(array_filter(array_map('trim', $lines), fn(string $v): bool => $v !== ''));
+        }
+    }
+
+    $rawContent = trim((string) ($row['content'] ?? ''));
+    $hasHtml    = $rawContent !== '' && preg_match('/<\s*(p|h[1-6]|ul|ol|li|div|br|strong|em|blockquote)\b/i', $rawContent) === 1;
+
+    return [
+        'id'           => (int) ($row['id'] ?? 0),
+        'slug'         => (string) ($row['slug'] ?? ''),
+        'category'     => (string) ($row['category_slug'] ?? 'tailoring'),
+        'categoryName' => (string) ($row['category'] ?? 'Tailoring Tips'),
+        'dateDay'      => date('d', $timestamp),
+        'dateMonth'    => strtoupper(date('M', $timestamp)),
+        'readTime'     => (string) ($row['read_time'] ?? '4 min read'),
+        'author'       => (string) ($row['author_name'] ?? 'Uncle Danborg Atelier'),
+        'authorRole'   => (string) ($row['author_role'] ?? 'Master Tailoring Team'),
+        'title'        => (string) ($row['title'] ?? ''),
+        'excerpt'      => (string) ($row['excerpt'] ?? ''),
+        'image'        => ltrim((string) ($row['cover_image'] ?? 'assets/images/hero/hero-3.jpg'), '/'),
+        'highlights'   => $highlights,
+        'contentHtml'  => $hasHtml ? $rawContent : '',
+        'content'      => $hasHtml ? [] : (preg_split('/\R{2,}/', $rawContent) ?: ($rawContent !== '' ? [$rawContent] : [])),
+        'isFeatured'   => !empty($row['is_featured']),
+    ];
+}
+
+/**
+ * Tailoring & Style Journal articles fetched from MySQL (with safe static fallback).
+ */
+function get_blog_posts(): array
+{
+    $pdo = get_db_connection();
+    if ($pdo !== null) {
+        try {
+            $stmt = $pdo->query(
+                "SELECT id, title, slug, category, category_slug, author_name, author_role, read_time, cover_image, excerpt, content, highlights, is_featured, created_at
+                 FROM blog_posts
+                 WHERE is_published = 1 AND deleted_at IS NULL
+                 ORDER BY is_featured DESC, created_at DESC, id DESC"
+            );
+            $rows = $stmt->fetchAll();
+            return array_map('format_blog_row', $rows);
+        } catch (PDOException $e) {
+            error_log('Uncle Danborg get_blog_posts Error: ' . $e->getMessage());
+        }
+    }
+
+    return get_default_blog_posts();
+}
+
+/**
+ * Sanitize Summernote HTML output for public blog rendering (allows rich typography while blocking scripts/handlers).
+ */
+function sanitize_blog_html(string $html): string
+{
+    $allowed = '<p><br><b><strong><i><em><u><s><ul><ol><li><h2><h3><h4><h5><h6><blockquote><a><img><hr><table><thead><tbody><tr><th><td><span><div>';
+    $clean   = strip_tags($html, $allowed);
+    $clean   = preg_replace('/\s+on[a-z]+\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $clean) ?? $clean;
+    $clean   = preg_replace('/\s+(href|src)\s*=\s*(["\'])\s*javascript:[^"\']*\2/i', ' $1="#"', $clean) ?? $clean;
+    return $clean;
+}
+
+/**
+ * Look up a single published blog post by slug.
  */
 function get_blog_post(string $slug): ?array
 {
-    foreach (get_blog_posts() as $post) {
+    $pdo = get_db_connection();
+    if ($pdo !== null) {
+        try {
+            $stmt = $pdo->prepare(
+                "SELECT id, title, slug, category, category_slug, author_name, author_role, read_time, cover_image, excerpt, content, highlights, is_featured, created_at
+                 FROM blog_posts
+                 WHERE slug = :slug AND is_published = 1 AND deleted_at IS NULL
+                 LIMIT 1"
+            );
+            $stmt->execute([':slug' => $slug]);
+            $row = $stmt->fetch();
+            return $row ? format_blog_row($row) : null;
+        } catch (PDOException $e) {
+            error_log('Uncle Danborg get_blog_post Error: ' . $e->getMessage());
+        }
+    }
+
+    foreach (get_default_blog_posts() as $post) {
         if ($post['slug'] === $slug) {
             return $post;
         }
     }
     return null;
+}
+
+/**
+ * Default client reviews used for database seeding and offline fallback.
+ */
+function get_default_reviews(): array
+{
+    return [
+        [
+            'name'     => 'Kasun & Dilani Perera',
+            'occasion' => 'Colombo',
+            'service'  => 'Wedding Tuxedo',
+            'rating'   => 5,
+            'photo'    => 'assets/images/customers/customer-1.jpg',
+            'quote'    => 'The fit on my wedding tuxedo was sharp from the first trial. Attention to shoulder drape and timely delivery made our big day effortless.',
+        ],
+        [
+            'name'     => 'Roshan Jayawardena',
+            'occasion' => 'Piliyandala',
+            'service'  => 'Custom 3-Piece Suit',
+            'rating'   => 5,
+            'photo'    => 'assets/images/gallery/tailored-suit.jpg',
+            'quote'    => 'Clean stitching, quality suiting fabric, and honest advice on styling. Truly the 1st Selection for bespoke menswear.',
+        ],
+        [
+            'name'     => 'Nadeesha Fernando',
+            'occasion' => 'Maharagama',
+            'service'  => 'Evening Wear Rental',
+            'rating'   => 5,
+            'photo'    => 'assets/images/gallery/formal-dress.jpg',
+            'quote'    => 'Rented an evening outfit at short notice—immaculate condition, tailored adjustments included, and warm, professional service.',
+        ],
+        [
+            'name'     => 'Shehan Wickramasinghe',
+            'occasion' => 'Moratuwa',
+            'service'  => 'Groom & Best Men',
+            'rating'   => 5,
+            'photo'    => 'assets/images/gallery/rental-suit.jpg',
+            'quote'    => 'Outfitted myself and four groomsmen in matching dinner jackets. Every suit was pressed, sized accurately, and looked crisp in photos.',
+        ],
+        [
+            'name'     => 'Dinesh Karunaratne',
+            'occasion' => 'Mount Lavinia',
+            'service'  => 'Corporate Blazers',
+            'rating'   => 5,
+            'photo'    => 'assets/images/services/tailoring.jpg',
+            'quote'    => 'Had two office blazers and trousers tailored—breathable fabric, neat lining, and a structured cut that stays comfortable all day.',
+        ],
+    ];
+}
+
+/**
+ * Fetch published customer reviews from MySQL (with static fallback if DB unavailable).
+ */
+function get_customer_reviews(): array
+{
+    $pdo = get_db_connection();
+    if ($pdo !== null) {
+        try {
+            $stmt = $pdo->query(
+                "SELECT id, name, occasion, service, rating, photo, quote, is_featured, created_at
+                 FROM reviews
+                 WHERE is_published = 1 AND deleted_at IS NULL
+                 ORDER BY is_featured DESC, id ASC"
+            );
+            $rows = $stmt->fetchAll();
+            return array_map(static function (array $row): array {
+                return [
+                    'id'          => (int) ($row['id'] ?? 0),
+                    'name'        => (string) ($row['name'] ?? ''),
+                    'occasion'    => (string) ($row['occasion'] ?? ''),
+                    'service'     => (string) ($row['service'] ?? 'Custom Tailoring'),
+                    'rating'      => max(1, min(5, (int) ($row['rating'] ?? 5))),
+                    'photo'       => ltrim((string) ($row['photo'] ?? 'assets/images/customers/customer-1.jpg'), '/'),
+                    'quote'       => (string) ($row['quote'] ?? ''),
+                    'is_featured' => !empty($row['is_featured']),
+                ];
+            }, $rows);
+        } catch (PDOException $e) {
+            error_log('Uncle Danborg get_customer_reviews Error: ' . $e->getMessage());
+        }
+    }
+
+    return get_default_reviews();
 }

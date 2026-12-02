@@ -6,7 +6,7 @@
                 <div class="footer-brand">
                     <a href="index.php" class="brand-link footer-logo-wrap" aria-label="Uncle Danborg 1st Selection Home">
                         <span class="brand-badge">
-                            <img src="assets/images/logo-nav.png" alt="Uncle Danborg 1st Selection" class="brand-logo">
+                            <img src="assets/images/logos/logo-nav.png" alt="Uncle Danborg 1st Selection" class="brand-logo">
                         </span>
                     </a>
                     <p class="footer-tagline">&ldquo;<?= e(BRAND_TAGLINE) ?>&rdquo;</p>
@@ -81,7 +81,7 @@
                     <div class="footer-dev">
                         <span class="footer-dev-label">Developed by</span>
                         <a href="https://beespoint.com" target="_blank" rel="noopener noreferrer" class="footer-dev-link" aria-label="BeesPoint">
-                            <img src="assets/images/beespoint-logo.png" alt="BeesPoint - Forward to excellence" class="footer-dev-logo">
+                            <img src="assets/images/logos/beespoint-logo.png" alt="BeesPoint - Forward to excellence" class="footer-dev-logo">
                         </a>
                     </div>
                 </div>

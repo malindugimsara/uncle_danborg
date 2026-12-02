@@ -46,6 +46,27 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         }
 
         if (empty($errors)) {
+            $pdo = get_db_connection();
+            if ($pdo !== null) {
+                try {
+                    $stmt = $pdo->prepare(
+                        "INSERT INTO contact_messages (name, email, phone, mobile, service, subject, message)
+                         VALUES (:name, :email, :phone, :mobile, :service, :subject, :message)"
+                    );
+                    $stmt->execute([
+                        ':name'    => $formState['name'],
+                        ':email'   => $formState['email'],
+                        ':phone'   => $formState['phone'],
+                        ':mobile'  => $formState['phone'],
+                        ':service' => 'Tailoring / Rental Inquiry',
+                        ':subject' => 'Website Inquiry - ' . $formState['name'],
+                        ':message' => $formState['message'],
+                    ]);
+                } catch (PDOException $e) {
+                    error_log('Uncle Danborg contact insert error: ' . $e->getMessage());
+                }
+            }
+
             // Email sending can be enabled later in includes/config.php (ENABLE_MAIL_DISPATCH = true)
             if (ENABLE_MAIL_DISPATCH) {
                 $subject = 'New Website Inquiry - ' . $formState['name'];

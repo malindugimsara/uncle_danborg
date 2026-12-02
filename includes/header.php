@@ -32,8 +32,8 @@ $navLinks = [
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#09090b">
     <link rel="icon" href="favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="180x180" href="assets/images/favicon.png">
-    <link rel="apple-touch-icon" href="assets/images/favicon.png">
+    <link rel="icon" type="image/png" sizes="180x180" href="assets/images/logos/favicon.png">
+    <link rel="apple-touch-icon" href="assets/images/logos/favicon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,7 +45,7 @@ $navLinks = [
         <div class="container nav-inner">
             <a href="index.php" class="brand-link" aria-label="Uncle Danborg 1st Selection Home">
                 <span class="brand-badge">
-                    <img src="assets/images/logo-nav.png" alt="Uncle Danborg 1st Selection" class="brand-logo">
+                    <img src="assets/images/logos/logo-nav.png" alt="Uncle Danborg 1st Selection" class="brand-logo">
                 </span>
             </a>
 
