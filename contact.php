@@ -261,15 +261,32 @@ require __DIR__ . '/includes/page-banner.php';
             </div>
         </div>
 
-        <div class="map-wrap">
-            <iframe
-                class="map-frame"
-                title="Uncle Danborg Tailoring Location on Google Maps"
-                src="<?= e(GOOGLE_MAPS_EMBED) ?>"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                allowfullscreen>
-            </iframe>
+        <div class="showroom-map-grid">
+            <article class="showroom-photo-card"
+                     data-lightbox
+                     data-src="assets/images/about/piliyandala-showroom.webp"
+                     data-label="Showroom Exterior"
+                     data-title="Uncle Danborg Piliyandala Showroom"
+                     data-caption="<?= e(BUSINESS_ADDRESS) ?> — Open Daily 8:30 AM – 8:30 PM">
+                <img src="assets/images/about/piliyandala-showroom.webp"
+                     alt="Uncle Danborg Tailoring (Pvt) Ltd Piliyandala Showroom Night Exterior"
+                     class="showroom-photo">
+                <div class="showroom-photo-badge">
+                    <?= svg_icon('map-pin', 'icon') ?>
+                    <span>Piliyandala Showroom &bull; View Exterior</span>
+                </div>
+            </article>
+
+            <div class="map-wrap">
+                <iframe
+                    class="map-frame"
+                    title="Uncle Danborg Tailoring Location on Google Maps"
+                    src="<?= e(GOOGLE_MAPS_EMBED) ?>"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen>
+                </iframe>
+            </div>
         </div>
     </div>
 </section>

@@ -360,7 +360,7 @@ try {
                                         <i class="bi bi-link-45deg"></i> Custom SEO URL Slug (Optional)
                                     </label>
                                     <div class="slug-preview-box">
-                                        <span class="slug-prefix">post.php?slug=</span>
+                                        <span class="slug-prefix">URL Slug:</span>
                                         <input type="text" name="slug" class="form-control slug-input" placeholder="auto-generated-from-title"
                                             value="<?php echo htmlspecialchars($edit_data['slug'] ?? ''); ?>">
                                     </div>
@@ -563,10 +563,11 @@ try {
                                         </td>
                                     </tr>
                                 <?php else: ?>
-                                    <?php foreach ($articles as $art): ?>
+                                    <?php foreach ($articles as $idx => $art): ?>
+                                        <?php $displayNo = $idx + 1; ?>
                                         <tr>
-                                            <td class="text-center" data-order="<?php echo (int) $art['id']; ?>">
-                                                <span class="badge-article-id">#<?php echo sprintf('%02d', $art['id']); ?></span>
+                                            <td class="text-center" data-order="<?php echo $displayNo; ?>">
+                                                <span class="badge-article-id">#<?php echo sprintf('%02d', $displayNo); ?></span>
                                             </td>
                                             <td>
                                                 <img src="../<?php echo htmlspecialchars($art['cover_image']); ?>" 

@@ -89,19 +89,25 @@
         </div>
     </footer>
 
-    <!-- Lightbox Modal (used by Gallery & Home Previews) -->
+    <!-- Lightbox Modal (used by Gallery & Home Previews, supports multi-photo events) -->
     <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image Preview">
         <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close Preview">&times;</button>
         <div class="lightbox-body">
-            <img src="" alt="" id="lightboxImg">
+            <div class="lightbox-stage" id="lightboxStage">
+                <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo">&lsaquo;</button>
+                <img src="" alt="" id="lightboxImg">
+                <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">&rsaquo;</button>
+                <span class="lightbox-counter" id="lightboxCounter">1 / 1</span>
+            </div>
             <div class="lightbox-meta">
                 <span class="lightbox-badge" id="lightboxBadge"></span>
                 <h4 id="lightboxTitle"></h4>
                 <p id="lightboxCaption"></p>
             </div>
+            <div class="lightbox-thumbs" id="lightboxThumbs" aria-label="Event photographs"></div>
         </div>
     </div>
 
-    <script src="assets/js/main.js"></script>
+    <script src="assets/js/main.js?v=<?= filemtime(__DIR__ . '/../assets/js/main.js') ?>"></script>
 </body>
 </html>

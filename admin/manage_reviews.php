@@ -358,10 +358,11 @@ $servicePresets = [
                                         </td>
                                     </tr>
                                 <?php else: ?>
-                                    <?php foreach ($reviews as $rev): ?>
+                                    <?php foreach ($reviews as $idx => $rev): ?>
+                                        <?php $displayNo = $idx + 1; ?>
                                         <tr>
-                                            <td class="text-center" data-order="<?php echo (int) $rev['id']; ?>">
-                                                <span class="badge-article-id">#<?php echo sprintf('%02d', $rev['id']); ?></span>
+                                            <td class="text-center" data-order="<?php echo $displayNo; ?>">
+                                                <span class="badge-article-id">#<?php echo sprintf('%02d', $displayNo); ?></span>
                                             </td>
                                             <td>
                                                 <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">

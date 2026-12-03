@@ -276,6 +276,37 @@ $avgReviewScore = $reviewCount > 0
     </div>
 </section>
 
+<!-- Fabrics & Craftsmanship Strip -->
+<?php
+$craftHighlights = [
+    ['icon' => 'sparkle',  'label' => 'Tropical & Super 120s Wool'],
+    ['icon' => 'scissors', 'label' => 'Half-Canvas Jacket Structure'],
+    ['icon' => 'tie',      'label' => 'Bespoke Wedding Tuxedos'],
+    ['icon' => 'check',    'label' => 'Breathable Bemberg Linings'],
+    ['icon' => 'hanger',   'label' => 'Curated Black-Tie Rentals'],
+    ['icon' => 'ruler',    'label' => 'Express Fitting Adjustments'],
+    ['icon' => 'tie',      'label' => 'Silk Ties & Pocket Squares'],
+    ['icon' => 'sparkle',  'label' => '1st Selection Piliyandala Atelier'],
+];
+?>
+<section class="craft-strip-band" aria-label="Fabrics and Craftsmanship Highlights">
+    <div class="craft-marquee-viewport">
+        <div class="craft-marquee-track">
+            <?php for ($loop = 0; $loop < 2; $loop++): ?>
+                <div class="craft-marquee-group"<?= $loop === 1 ? ' aria-hidden="true"' : '' ?>>
+                    <?php foreach ($craftHighlights as $item): ?>
+                        <span class="craft-strip-item">
+                            <?= svg_icon($item['icon'], 'craft-strip-icon') ?>
+                            <span><?= e($item['label']) ?></span>
+                        </span>
+                        <span class="craft-strip-sep" aria-hidden="true">&diams;</span>
+                    <?php endforeach; ?>
+                </div>
+            <?php endfor; ?>
+        </div>
+    </div>
+</section>
+
 <!-- Photo Gallery Preview Section -->
 <section class="section-pad section-alt">
     <div class="container">
@@ -299,15 +330,20 @@ $avgReviewScore = $reviewCount > 0
             <div class="gp-viewport">
                 <div class="gp-track">
                     <?php foreach ($galleryPreview as $index => $item): ?>
+                        <?php $previewImages = $item['images'] ?? [$item['image']]; ?>
                         <div class="gp-slide">
                             <article class="gp-card"
                                      data-lightbox
                                      data-src="<?= e($item['image']) ?>"
+                                     data-images="<?= e(json_encode($previewImages, JSON_UNESCAPED_SLASHES)) ?>"
                                      data-label="<?= e($item['label']) ?>"
                                      data-title="<?= e($item['title']) ?>"
                                      data-caption="<?= e($item['caption']) ?>">
                                 <div class="gp-card-media">
                                     <img src="<?= e($item['image']) ?>" alt="<?= e($item['title']) ?>" class="gp-thumb">
+                                    <?php if (count($previewImages) > 1): ?>
+                                        <span class="gallery-multi-badge"><?= count($previewImages) ?> Photos</span>
+                                    <?php endif; ?>
                                     <div class="gp-date-badge">
                                         <strong><?= sprintf('%02d', $index + 1) ?></strong>
                                         <span>LOOK</span>
@@ -324,7 +360,7 @@ $avgReviewScore = $reviewCount > 0
                                     <p><?= e($item['caption']) ?></p>
 
                                     <div class="gp-card-action">
-                                        <span>View Photo</span>
+                                        <span><?= count($previewImages) > 1 ? 'View ' . count($previewImages) . ' Photos' : 'View Photo' ?></span>
                                         <span class="gp-circle-arrow" aria-hidden="true">
                                             <?= svg_icon('arrow-up-right', 'icon') ?>
                                         </span>

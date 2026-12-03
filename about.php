@@ -105,7 +105,7 @@ require __DIR__ . '/includes/page-banner.php';
             </ul>
         </div>
         <div class="split-media">
-            <img src="assets/images/services/tailoring.jpg" alt="Master tailor taking measurements at Uncle Danborg Piliyandala studio">
+            <img src="assets/images/about/about_story.webp" alt="Master tailor taking measurements at Uncle Danborg Piliyandala studio">
             <div class="split-media-badge">Uncle Danborg Tailoring (Pvt) Ltd</div>
         </div>
     </div>

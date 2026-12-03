@@ -38,6 +38,11 @@ $currentPage = basename($_SERVER['PHP_SELF']);
             <span>Client Reviews</span>
         </a>
 
+        <a href="manage_gallery.php" class="<?php echo ($currentPage === 'manage_gallery.php') ? 'active' : ''; ?>">
+            <i class="bi bi-images"></i>
+            <span>Gallery &amp; Events</span>
+        </a>
+
         <a href="../index.php" target="_blank">
             <i class="bi bi-globe2"></i>
             <span>View Live Site</span>

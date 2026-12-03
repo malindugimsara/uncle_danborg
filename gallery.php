@@ -7,25 +7,8 @@ $pageMeta = [
 ];
 require_once __DIR__ . '/includes/header.php';
 
-$galleryItems = get_gallery_items();
-
-$customerHighlights = [
-    [
-        'image'   => 'assets/images/customers/customer-1.jpg',
-        'title'   => 'Wedding Reception Elegance',
-        'caption' => 'Custom black tuxedo tailored for a Colombo wedding celebration (shared with permission).',
-    ],
-    [
-        'image'   => 'assets/images/gallery/tailored-suit.jpg',
-        'title'   => 'Evening Groom Portrait',
-        'caption' => 'Midnight-black bespoke suit paired with a crimson pocket square.',
-    ],
-    [
-        'image'   => 'assets/images/gallery/formal-dress.jpg',
-        'title'   => 'Signature Red & Black Gown',
-        'caption' => 'Tailored formal evening attire styled for a grand Sri Lankan gala.',
-    ],
-];
+$galleryItems = get_gallery_items('lookbook');
+$customerHighlights = get_gallery_items('highlight');
 
 $bannerConfig = [
     'breadcrumb'  => 'Gallery',
@@ -49,13 +32,18 @@ require __DIR__ . '/includes/page-banner.php';
 
         <div class="gallery-grid">
             <?php foreach ($galleryItems as $item): ?>
+                <?php $itemImages = $item['images'] ?? [$item['image']]; ?>
                 <article class="gallery-card reveal"
                          data-category="<?= e($item['category']) ?>"
                          data-lightbox
                          data-src="<?= e($item['image']) ?>"
+                         data-images="<?= e(json_encode($itemImages, JSON_UNESCAPED_SLASHES)) ?>"
                          data-label="<?= e($item['label']) ?>"
                          data-title="<?= e($item['title']) ?>"
                          data-caption="<?= e($item['caption']) ?>">
+                    <?php if (count($itemImages) > 1): ?>
+                        <span class="gallery-multi-badge"><?= count($itemImages) ?> Photos</span>
+                    <?php endif; ?>
                     <img src="<?= e($item['image']) ?>" alt="<?= e($item['title']) ?>" class="gallery-thumb">
                     <div class="gallery-caption">
                         <span class="gallery-cat"><?= e($item['label']) ?></span>
@@ -81,15 +69,20 @@ require __DIR__ . '/includes/page-banner.php';
 
         <div class="cards-grid-3">
             <?php foreach ($customerHighlights as $highlight): ?>
+                <?php $highlightImages = $highlight['images'] ?? [$highlight['image']]; ?>
                 <article class="gallery-card reveal"
                          data-lightbox
                          data-src="<?= e($highlight['image']) ?>"
-                         data-label="Customer Highlight"
+                         data-images="<?= e(json_encode($highlightImages, JSON_UNESCAPED_SLASHES)) ?>"
+                         data-label="<?= e($highlight['label'] ?? 'Customer Highlight') ?>"
                          data-title="<?= e($highlight['title']) ?>"
                          data-caption="<?= e($highlight['caption']) ?>">
+                    <?php if (count($highlightImages) > 1): ?>
+                        <span class="gallery-multi-badge"><?= count($highlightImages) ?> Photos</span>
+                    <?php endif; ?>
                     <img src="<?= e($highlight['image']) ?>" alt="<?= e($highlight['title']) ?>" class="gallery-thumb">
                     <div class="gallery-caption">
-                        <span class="gallery-cat">Client Feature</span>
+                        <span class="gallery-cat"><?= e($highlight['label'] ?? 'Client Feature') ?></span>
                         <h3><?= e($highlight['title']) ?></h3>
                         <p><?= e($highlight['caption']) ?></p>
                     </div>

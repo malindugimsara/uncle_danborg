@@ -104,8 +104,9 @@
         if (msgParam) {
             const msgLower = msgParam.toLowerCase();
             const isReviewPage = window.location.pathname.includes('manage_reviews');
-            const entityTitle = isReviewPage ? 'Review' : 'Article';
-            const entityLower = isReviewPage ? 'review' : 'article';
+            const isGalleryPage = window.location.pathname.includes('manage_gallery');
+            const entityTitle = isReviewPage ? 'Review' : (isGalleryPage ? 'Gallery Item' : 'Article');
+            const entityLower = isReviewPage ? 'review' : (isGalleryPage ? 'gallery item' : 'article');
 
             if (msgLower === 'deleted' || msgLower === 'deleted_permanent') {
                 window.showAdminToast('error', `${entityTitle} Deleted`, `The ${entityLower} has been removed from the website and list.`);
@@ -880,7 +881,9 @@
 
                         if (window.showAdminToast) {
                             const isUnhide = (newStatus === 1);
-                            const entityName = window.location.pathname.includes('manage_reviews') ? 'Review' : 'Article';
+                            const entityName = window.location.pathname.includes('manage_reviews')
+                                ? 'Review'
+                                : (window.location.pathname.includes('manage_gallery') ? 'Gallery Item' : 'Article');
                             const titleText = isUnhide ? `${entityName} Published (Live)` : `${entityName} Hidden`;
                             const msgText = isUnhide
                                 ? `${entityName} is now visible live to all visitors on Uncle Danborg.`

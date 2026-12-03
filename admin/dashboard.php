@@ -42,7 +42,7 @@ function getSafeCount($conn, $sql) {
 
 // 1. KPI Statistics Queries (Safe fallback to 0 if tables aren't created yet)
 $stat_inquiries = getSafeCount($conn, "SELECT COUNT(*) FROM contact_messages WHERE deleted_at IS NULL");
-$stat_services  = function_exists('get_main_services') ? count(get_main_services()) : 3;
+$stat_gallery   = getSafeCount($conn, "SELECT COUNT(*) FROM gallery_items WHERE is_published = 1 AND deleted_at IS NULL");
 $stat_blogs     = getSafeCount($conn, "SELECT COUNT(*) FROM blog_posts WHERE is_published = 1 AND deleted_at IS NULL");
 $stat_reviews   = getSafeCount($conn, "SELECT COUNT(*) FROM reviews WHERE is_published = 1 AND deleted_at IS NULL");
 $stat_admins    = getSafeCount($conn, "SELECT COUNT(*) FROM admins");
@@ -229,14 +229,14 @@ try {
                         </div>
                     </a>
 
-                    <!-- Core Services Card -->
-                    <a href="../services.php" target="_blank" class="stat-card">
+                    <!-- Gallery & Events Card -->
+                    <a href="manage_gallery.php" class="stat-card">
                         <div class="stat-info">
-                            <h3><?php echo number_format($stat_services); ?></h3>
-                            <p>Core Atelier Services</p>
+                            <h3><?php echo number_format($stat_gallery); ?></h3>
+                            <p>Gallery &amp; Event Items</p>
                         </div>
                         <div class="stat-icon-wrap" style="background: #090b10; color: #e31e24; border: 1px solid #242e3f;">
-                            <i class="bi bi-scissors"></i>
+                            <i class="bi bi-images"></i>
                         </div>
                     </a>
                 </div>

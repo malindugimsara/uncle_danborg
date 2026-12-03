@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Uncle Danborg Tailoring (Pvt) Ltd - Site Configuration & Shared Content
  *
@@ -75,6 +76,19 @@ function get_blog_categories(): array
         'rental'    => 'Rental Guide',
         'wedding'   => 'Wedding Style',
         'style'     => 'Style & Care',
+    ];
+}
+
+/**
+ * Shared gallery category map for public filtering and CMS gallery manager.
+ */
+function get_gallery_categories(): array
+{
+    return [
+        'tailoring'   => 'Tailored Outfits',
+        'rental'      => 'Clothes for Rent',
+        'accessories' => 'Accessories',
+        'highlight'   => 'Client Feature',
     ];
 }
 
@@ -183,11 +197,11 @@ function svg_icon(string $name, string $class = 'icon'): string
         'eye'      => '<svg class="' . $class . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
         'shield'   => '<svg class="' . $class . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>',
         'users'    => '<svg class="' . $class . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
-        'briefcase'=> '<svg class="' . $class . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+        'briefcase' => '<svg class="' . $class . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
         'chevron-down' => '<svg class="' . $class . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
         'whatsapp' => '<svg class="' . $class . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>',
         'facebook' => '<svg class="' . $class . '" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg>',
-        'instagram'=> '<svg class="' . $class . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>',
+        'instagram' => '<svg class="' . $class . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>',
         'tiktok'   => '<svg class="' . $class . '" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.75a8.18 8.18 0 0 0 4.76 1.52V6.82a4.84 4.84 0 0 1-1-.13Z"/></svg>',
     ];
 
@@ -211,7 +225,7 @@ function get_main_services(): array
             'title'    => 'Tailoring',
             'subtitle' => 'Custom outfits & alterations',
             'summary'  => 'Precision-measured wedding suits, office blazers, traditional attire, and expert garment alterations crafted for an effortless fit.',
-            'image'    => 'assets/images/services/tailoring.jpg',
+            'image'    => 'assets/images/services/tailoring.webp',
             'tags'     => ['Custom Suits', 'Blazers', 'Alterations'],
             'items'    => [
                 'Bespoke 2-Piece & 3-Piece Wedding Suits',
@@ -225,7 +239,7 @@ function get_main_services(): array
             'title'    => 'Clothes Rental',
             'subtitle' => 'Formal, wedding, and party wear',
             'summary'  => 'Immaculately maintained tuxedos, wedding attire, and evening wear ready to rent for Sri Lankan celebrations and corporate galas.',
-            'image'    => 'assets/images/services/rental.jpg',
+            'image'    => 'assets/images/services/rental.webp',
             'tags'     => ['Tuxedos', 'Wedding Wear', 'Party Outfits'],
             'items'    => [
                 'Groom & Best Man Tuxedos and Formal Suits',
@@ -251,9 +265,9 @@ function get_main_services(): array
 }
 
 /**
- * Gallery items categorized for filtering.
+ * Default lookbook creations used for seeding and offline fallback.
  */
-function get_gallery_items(): array
+function get_default_gallery_items(): array
 {
     return [
         [
@@ -262,13 +276,15 @@ function get_gallery_items(): array
             'title'    => 'Midnight Black Bespoke Tuxedo',
             'caption'  => 'Custom-fitted wool tuxedo with satin peak lapels and crimson silk pocket square.',
             'image'    => 'assets/images/gallery/tailored-suit.jpg',
+            'images'   => ['assets/images/gallery/tailored-suit.jpg'],
         ],
         [
             'category' => 'tailoring',
             'label'    => 'Tailored Outfits',
             'title'    => 'Master Atelier Fitting',
             'caption'  => 'Hand-measured shoulder structure and silhouette shaping at our Piliyandala studio.',
-            'image'    => 'assets/images/services/tailoring.jpg',
+            'image'    => 'assets/images/services/tailoring.webp',
+            'images'   => ['assets/images/services/tailoring.webp'],
         ],
         [
             'category' => 'tailoring',
@@ -276,6 +292,7 @@ function get_gallery_items(): array
             'title'    => 'Artisan Chalk & Cut',
             'caption'  => 'Every pattern drafted individually for balanced drape and all-day comfort.',
             'image'    => 'assets/images/hero/hero-3.jpg',
+            'images'   => ['assets/images/hero/hero-3.jpg'],
         ],
         [
             'category' => 'rental',
@@ -283,6 +300,7 @@ function get_gallery_items(): array
             'title'    => 'Crimson & Black Dinner Jacket',
             'caption'  => 'Statement formal rental jacket tailored for receptions and black-tie evenings.',
             'image'    => 'assets/images/gallery/rental-suit.jpg',
+            'images'   => ['assets/images/gallery/rental-suit.jpg'],
         ],
         [
             'category' => 'rental',
@@ -290,13 +308,15 @@ function get_gallery_items(): array
             'title'    => 'Evening Gown Collection',
             'caption'  => 'Deep crimson and black formal wear available for weddings and special occasions.',
             'image'    => 'assets/images/gallery/formal-dress.jpg',
+            'images'   => ['assets/images/gallery/formal-dress.jpg'],
         ],
         [
             'category' => 'rental',
             'label'    => 'Clothes for Rent',
             'title'    => 'Curated Wedding Rack',
             'caption'  => 'Freshly pressed tuxedos, blazers, and gowns sized and adjusted before pickup.',
-            'image'    => 'assets/images/services/rental.jpg',
+            'image'    => 'assets/images/services/rental.webp',
+            'images'   => ['assets/images/services/rental.webp'],
         ],
         [
             'category' => 'accessories',
@@ -304,6 +324,7 @@ function get_gallery_items(): array
             'title'    => 'Signature Red & Black Essentials',
             'caption'  => 'Silk neckties, bow ties, pocket squares, and full-grain leather dress belts.',
             'image'    => 'assets/images/services/accessories.jpg',
+            'images'   => ['assets/images/services/accessories.jpg'],
         ],
         [
             'category' => 'accessories',
@@ -311,8 +332,100 @@ function get_gallery_items(): array
             'title'    => 'Showroom Suit & Tie Pairings',
             'caption'  => 'Complete ready-to-wear ensembles paired with coordinated accessories in-store.',
             'image'    => 'assets/images/hero/hero-2.jpg',
+            'images'   => ['assets/images/hero/hero-2.jpg'],
         ],
     ];
+}
+
+/**
+ * Default customer highlights used for seeding and offline fallback.
+ */
+function get_default_customer_highlights(): array
+{
+    return [
+        [
+            'category' => 'highlight',
+            'label'    => 'Client Feature',
+            'title'    => 'Wedding Reception Elegance',
+            'caption'  => 'Custom black tuxedo tailored for a Colombo wedding celebration (shared with permission).',
+            'image'    => 'assets/images/customers/customer-1.jpg',
+            'images'   => ['assets/images/customers/customer-1.jpg'],
+        ],
+        [
+            'category' => 'highlight',
+            'label'    => 'Client Feature',
+            'title'    => 'Evening Groom Portrait',
+            'caption'  => 'Midnight-black bespoke suit paired with a crimson pocket square.',
+            'image'    => 'assets/images/gallery/tailored-suit.jpg',
+            'images'   => ['assets/images/gallery/tailored-suit.jpg'],
+        ],
+        [
+            'category' => 'highlight',
+            'label'    => 'Client Feature',
+            'title'    => 'Signature Red & Black Gown',
+            'caption'  => 'Tailored formal evening attire styled for a grand Sri Lankan gala.',
+            'image'    => 'assets/images/gallery/formal-dress.jpg',
+            'images'   => ['assets/images/gallery/formal-dress.jpg'],
+        ],
+    ];
+}
+
+/**
+ * Portfolio & Gallery items fetched from MySQL with multi-image event support.
+ */
+function get_gallery_items(string $sectionType = 'lookbook'): array
+{
+    $pdo = get_db_connection();
+    if ($pdo !== null) {
+        try {
+            $stmt = $pdo->prepare(
+                "SELECT id, section_type, category, label, title, caption, cover_image, is_featured
+                 FROM gallery_items
+                 WHERE section_type = :section AND is_published = 1 AND deleted_at IS NULL
+                 ORDER BY is_featured DESC, id ASC"
+            );
+            $stmt->execute([':section' => $sectionType]);
+            $rows = $stmt->fetchAll();
+
+            $extraMap = [];
+            if (!empty($rows)) {
+                $ids = array_map(static fn(array $r): int => (int) $r['id'], $rows);
+                $placeholders = implode(',', array_fill(0, count($ids), '?'));
+                $imgStmt = $pdo->prepare(
+                    "SELECT gallery_item_id, image_path
+                     FROM gallery_images
+                     WHERE gallery_item_id IN ($placeholders)
+                     ORDER BY sort_order ASC, id ASC"
+                );
+                $imgStmt->execute($ids);
+                foreach ($imgStmt->fetchAll() as $imgRow) {
+                    $gid = (int) $imgRow['gallery_item_id'];
+                    $extraMap[$gid][] = ltrim((string) $imgRow['image_path'], '/');
+                }
+            }
+
+            return array_map(static function (array $row) use ($extraMap): array {
+                $gid   = (int) $row['id'];
+                $cover = ltrim((string) ($row['cover_image'] ?? 'assets/images/hero/hero-3.jpg'), '/');
+                $allImages = array_values(array_unique(array_merge([$cover], $extraMap[$gid] ?? [])));
+
+                return [
+                    'id'          => $gid,
+                    'category'    => (string) ($row['category'] ?? 'tailoring'),
+                    'label'       => (string) ($row['label'] ?? 'Tailored Outfits'),
+                    'title'       => (string) ($row['title'] ?? ''),
+                    'caption'     => (string) ($row['caption'] ?? ''),
+                    'image'       => $cover,
+                    'images'      => $allImages,
+                    'is_featured' => !empty($row['is_featured']),
+                ];
+            }, $rows);
+        } catch (PDOException $e) {
+            error_log('Uncle Danborg get_gallery_items Error: ' . $e->getMessage());
+        }
+    }
+
+    return $sectionType === 'highlight' ? get_default_customer_highlights() : get_default_gallery_items();
 }
 
 /**
@@ -353,7 +466,7 @@ function get_default_blog_posts(): array
             'author'       => 'Uncle Danborg Styling',
             'title'        => 'Custom Tailoring vs. Suit Rental: Which Fits Your Occasion?',
             'excerpt'      => 'Deciding between commissioning a bespoke three-piece suit or renting a luxury tuxedo? Here is how to pick the smartest option for your event.',
-            'image'        => 'assets/images/services/rental.jpg',
+            'image'        => 'assets/images/services/rental.webp',
             'highlights'   => [
                 'Bespoke tailoring is ideal for grooms, executives, and repeat wear.',
                 'Rentals shine for one-night galas, best men groups, and destination guests.',
@@ -397,7 +510,7 @@ function get_default_blog_posts(): array
             'author'       => 'Master Tailor Desk',
             'title'        => '5 Fit Checks Every Gentleman Should Know Before Final Pickup',
             'excerpt'      => 'From collar hug and shoulder seam alignment to sleeve cuff reveal and trouser break, learn what defines true bespoke perfection.',
-            'image'        => 'assets/images/services/tailoring.jpg',
+            'image'        => 'assets/images/services/tailoring.webp',
             'highlights'   => [
                 'Collar should sit flush against your shirt with zero gap at the neck.',
                 'Show roughly 1 cm of crisp shirt cuff below the jacket sleeve.',
@@ -609,7 +722,7 @@ function get_default_reviews(): array
             'occasion' => 'Mount Lavinia',
             'service'  => 'Corporate Blazers',
             'rating'   => 5,
-            'photo'    => 'assets/images/services/tailoring.jpg',
+            'photo'    => 'assets/images/services/tailoring.webp',
             'quote'    => 'Had two office blazers and trousers tailored—breathable fabric, neat lining, and a structured cut that stays comfortable all day.',
         ],
     ];

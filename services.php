@@ -137,7 +137,7 @@ require __DIR__ . '/includes/page-banner.php';
             </ul>
         </div>
         <div class="split-media">
-            <img src="assets/images/hero/hero-3.jpg" alt="Master tailor marking suiting fabric at Uncle Danborg workshop">
+            <img src="assets/images/services/service_overview.webp" alt="Master tailor marking suiting fabric at Uncle Danborg workshop">
             <div class="split-media-badge">Tailoring &bull; Rental &bull; Retail</div>
         </div>
     </div>
