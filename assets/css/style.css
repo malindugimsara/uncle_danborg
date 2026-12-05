@@ -4237,6 +4237,15 @@ textarea.form-control {
 }
 
 @media (max-width: 767px) {
+    .site-footer {
+        padding: 2.75rem 0 1.5rem;
+    }
+
+    .footer-grid {
+        gap: 1.5rem;
+        padding-bottom: 2rem;
+    }
+
     .footer-brand,
     .footer-col {
         display: flex;
@@ -4245,10 +4254,26 @@ textarea.form-control {
         text-align: center;
     }
 
+    .footer-col {
+        padding-top: 1.4rem;
+        border-top: 1px dashed rgba(255, 255, 255, 0.08);
+    }
+
     .footer-logo-wrap,
     .footer-status-pill,
     .footer-heading {
         justify-content: center;
+    }
+
+    .footer-heading {
+        margin-bottom: 0.95rem;
+    }
+
+    .footer-heading::after {
+        content: "";
+        width: 16px;
+        height: 2px;
+        background: var(--accent-red);
     }
 
     .footer-brand p,
@@ -4260,11 +4285,34 @@ textarea.form-control {
     }
 
     .footer-links {
-        justify-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem 0.6rem;
+        max-width: 340px;
+    }
+
+    .footer-links a {
+        padding: 0.42rem 0.9rem;
+        background: #101014;
+        border: 1px solid var(--border-subtle);
+        border-radius: 999px;
+        font-size: 0.82rem;
+    }
+
+    .footer-links a::before {
+        display: none;
+    }
+
+    .footer-links a:hover {
+        transform: none;
+        border-color: var(--accent-red);
     }
 
     .footer-contact-list {
         justify-items: center;
+        gap: 0.9rem;
+        max-width: 320px;
     }
 
     .footer-contact-list li {
@@ -4275,9 +4323,25 @@ textarea.form-control {
     }
 
     .social-cards {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.55rem;
         width: 100%;
-        max-width: 300px;
+        max-width: 360px;
         margin: 0 auto;
+    }
+
+    .social-pill {
+        width: auto;
+        padding: 0.52rem 0.9rem;
+        font-size: 0.82rem;
+        border-radius: 999px;
+        gap: 0.5rem;
+    }
+
+    .social-pill .social-arrow {
+        display: none;
     }
 
     .footer-bottom {
@@ -4285,6 +4349,7 @@ textarea.form-control {
         justify-content: center;
         text-align: center;
         gap: 0.75rem;
+        padding-top: 1.4rem;
     }
 
     .footer-bottom-right {
@@ -4351,6 +4416,10 @@ textarea.form-control {
     right: 1.5rem;
     width: 44px;
     height: 44px;
+    padding: 2 2 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     border-radius: 50%;
     background: var(--bg-card);
     border: 1px solid var(--border-strong);
@@ -4780,39 +4849,58 @@ textarea.form-control {
     }
 
     .hero-slider {
-        min-height: calc(100svh - 76px);
-        align-items: flex-end;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        min-height: auto;
+        background: #09090b;
+    }
+
+    .hero-slides {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: clamp(250px, 62vw, 340px);
     }
 
     .hero-slide img {
-        object-position: 62% 15%;
+        object-position: 60% 15%;
     }
 
     .hero-overlay {
-        background:
-            linear-gradient(
-                180deg,
-                rgba(9, 9, 11, 0.45) 0%,
-                rgba(9, 9, 11, 0.72) 45%,
-                rgba(9, 9, 11, 0.96) 100%
-            );
-    }
-
-    .hero-content {
-        padding: 3rem 0 5.25rem;
-    }
-
-    .hero-title {
-        font-size: clamp(2.15rem, 9vw, 3rem);
-    }
-
-    .hero-lead {
-        font-size: 0.97rem;
-        margin-bottom: 1.5rem;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: auto;
+        height: clamp(250px, 62vw, 340px);
+        background: linear-gradient(
+            180deg,
+            rgba(9, 9, 11, 0.12) 0%,
+            rgba(9, 9, 11, 0.25) 55%,
+            rgba(9, 9, 11, 0.98) 100%
+        );
     }
 
     .hero-controls {
-        bottom: 1.15rem;
+        top: calc(clamp(250px, 62vw, 340px) - 52px);
+        bottom: auto;
+    }
+
+    .hero-content {
+        padding: 1.5rem 0 2.75rem;
+        background: #09090b;
+    }
+
+    .hero-title {
+        font-size: clamp(1.95rem, 7.6vw, 2.55rem);
+        margin-bottom: 0.85rem;
+    }
+
+    .hero-lead {
+        font-size: 0.94rem;
+        margin-bottom: 1.35rem;
+        text-align: justify;
+        text-justify: inter-word;
     }
 
     .split-grid {

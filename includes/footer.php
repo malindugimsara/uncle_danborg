@@ -91,7 +91,12 @@
 
     <!-- Lightbox Modal (used by Gallery & Home Previews, supports multi-photo events) -->
     <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image Preview">
-        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close Preview">&times;</button>
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close Preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
         <div class="lightbox-body">
             <div class="lightbox-stage" id="lightboxStage">
                 <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo">&lsaquo;</button>
