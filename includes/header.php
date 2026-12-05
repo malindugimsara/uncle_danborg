@@ -11,12 +11,13 @@ $pageKeywords    = $pageMeta['keywords']    ?? 'tailoring services, clothes rent
 $activePage      = $pageMeta['active']      ?? 'home';
 
 $navLinks = [
-    'home'     => ['label' => 'Home',       'href' => 'index.php'],
-    'services' => ['label' => 'Services',   'href' => 'services.php'],
-    'about'    => ['label' => 'About Us',   'href' => 'about.php'],
-    'gallery'  => ['label' => 'Gallery',    'href' => 'gallery.php'],
-    'blog'     => ['label' => 'Blog',       'href' => 'blog.php'],
-    'contact'  => ['label' => 'Contact Us', 'href' => 'contact.php'],
+    'home'     => ['label' => 'Home',        'href' => 'index.php'],
+    'services' => ['label' => 'Services',    'href' => 'services.php'],
+    'studio'   => ['label' => 'Suit Studio', 'href' => 'suit-studio.php'],
+    'about'    => ['label' => 'About Us',    'href' => 'about.php'],
+    'gallery'  => ['label' => 'Gallery',     'href' => 'gallery.php'],
+    'blog'     => ['label' => 'Blog',        'href' => 'blog.php'],
+    'contact'  => ['label' => 'Contact Us',  'href' => 'contact.php'],
 ];
 ?>
 <!DOCTYPE html>

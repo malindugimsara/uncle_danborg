@@ -22,6 +22,18 @@ $formState = [
 $errors = [];
 $successMessage = '';
 
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && !empty($_GET['look'])) {
+    $lookSummary = trim((string) $_GET['look']);
+    if ($lookSummary !== '') {
+        if (function_exists('mb_substr')) {
+            $lookSummary = mb_substr($lookSummary, 0, 900);
+        } else {
+            $lookSummary = substr($lookSummary, 0, 900);
+        }
+        $formState['message'] = "Hello Uncle Danborg, I would like to book a fitting / inquire about this Suit Studio look:\n" . $lookSummary;
+    }
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $postedToken = $_POST['csrf_token'] ?? '';
     if (!hash_equals($_SESSION['csrf_token'], $postedToken)) {

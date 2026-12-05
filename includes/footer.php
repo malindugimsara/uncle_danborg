@@ -24,6 +24,7 @@
                     <ul class="footer-links">
                         <li><a href="index.php">Home</a></li>
                         <li><a href="services.php">Services</a></li>
+                        <li><a href="suit-studio.php">Suit Studio</a></li>
                         <li><a href="about.php">About Us</a></li>
                         <li><a href="gallery.php">Gallery</a></li>
                         <li><a href="blog.php">Blog</a></li>
@@ -114,5 +115,8 @@
     </div>
 
     <script src="assets/js/main.js?v=<?= filemtime(__DIR__ . '/../assets/js/main.js') ?>"></script>
+<?php if (($pageMeta['active'] ?? $activePage ?? '') === 'studio'): ?>
+    <script src="assets/js/suit-studio.js?v=<?= filemtime(__DIR__ . '/../assets/js/suit-studio.js') ?>"></script>
+<?php endif; ?>
 </body>
 </html>
