@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 require_once __DIR__ . '/includes/config.php';
@@ -99,13 +100,45 @@ $watchStyles = [
     ['name' => 'No Watch',          'bezel' => 'none',    'dial' => 'none',    'strap' => 'none'],
 ];
 
+$skinTones = [
+    ['name' => 'Fair Ivory',      'hex' => '#f1d2bd', 'shade' => '#cfa58a', 'lip' => '#c47b6e'],
+    ['name' => 'Warm Wheat',      'hex' => '#dfb08c', 'shade' => '#ba855f', 'lip' => '#ad6a59'],
+    ['name' => 'Golden Tan',      'hex' => '#c98f65', 'shade' => '#a16941', 'lip' => '#965445'],
+    ['name' => 'Cinnamon Bronze', 'hex' => '#ae734a', 'shade' => '#86512c', 'lip' => '#7d4336'],
+    ['name' => 'Caramel Brown',   'hex' => '#8d5736', 'shade' => '#663a1f', 'lip' => '#633328'],
+    ['name' => 'Deep Espresso',   'hex' => '#5c3723', 'shade' => '#3d2112', 'lip' => '#45221b'],
+];
+
+$hairStyles = [
+    ['id' => 'side-part', 'name' => 'Side Part',      'meta' => 'Classic Gentleman'],
+    ['id' => 'quiff',     'name' => 'Textured Quiff', 'meta' => 'Volumetric Lift'],
+    ['id' => 'slick',     'name' => 'Slick Back',     'meta' => 'Sleek Gala Sweep'],
+    ['id' => 'crew',      'name' => 'Crew Fade',      'meta' => 'Sharp Architectural'],
+    ['id' => 'wavy',      'name' => 'Wavy Crown',     'meta' => 'Natural Texture'],
+    ['id' => 'bald',      'name' => 'Clean Shaven',   'meta' => 'Sculpted Scalp'],
+];
+
+$hairColors = [
+    ['name' => 'Jet Black',       'hex' => '#16161a'],
+    ['name' => 'Dark Espresso',   'hex' => '#2d1e17'],
+    ['name' => 'Warm Chestnut',   'hex' => '#583622'],
+    ['name' => 'Salt & Pepper',   'hex' => '#5b606b'],
+    ['name' => 'Platinum Silver', 'hex' => '#b0b6c2'],
+];
+
+$beardStyles = [
+    ['id' => 'clean',   'name' => 'Clean Shaven'],
+    ['id' => 'stubble', 'name' => 'Light Stubble'],
+    ['id' => 'beard',   'name' => 'Tailored Beard'],
+];
+
 $presets = [
     [
         'label'       => 'Uncle Danborg Crimson',
         'coatStyle'   => 'single',
         'coatColor'   => 'Danborg Crimson',
         'shirtColor'  => 'Crisp White',
-        'trouserColor'=> 'Obsidian Black',
+        'trouserColor' => 'Obsidian Black',
         'hasVest'     => true,
         'vestColor'   => 'Obsidian Black',
         'neckStyle'   => 'tie',
@@ -119,7 +152,7 @@ $presets = [
         'coatStyle'   => 'tuxedo',
         'coatColor'   => 'Obsidian Black',
         'shirtColor'  => 'Crisp White',
-        'trouserColor'=> 'Matching Coat',
+        'trouserColor' => 'Matching Coat',
         'hasVest'     => false,
         'vestColor'   => 'Obsidian Black',
         'neckStyle'   => 'bowtie',
@@ -133,7 +166,7 @@ $presets = [
         'coatStyle'   => 'single',
         'coatColor'   => 'Champagne Ivory',
         'shirtColor'  => 'Soft Ivory',
-        'trouserColor'=> 'Matching Coat',
+        'trouserColor' => 'Matching Coat',
         'hasVest'     => true,
         'vestColor'   => 'Antique Gold',
         'neckStyle'   => 'tie',
@@ -147,7 +180,7 @@ $presets = [
         'coatStyle'   => 'double',
         'coatColor'   => 'Midnight Navy',
         'shirtColor'  => 'Sky Ice Blue',
-        'trouserColor'=> 'Matching Coat',
+        'trouserColor' => 'Matching Coat',
         'hasVest'     => false,
         'vestColor'   => 'Matching Coat',
         'neckStyle'   => 'tie',
@@ -161,7 +194,7 @@ $presets = [
         'coatStyle'   => 'single',
         'coatColor'   => 'Charcoal Slate',
         'shirtColor'  => 'Crisp White',
-        'trouserColor'=> 'Matching Coat',
+        'trouserColor' => 'Matching Coat',
         'hasVest'     => true,
         'vestColor'   => 'Champagne Silver',
         'neckStyle'   => 'tie',
@@ -175,7 +208,7 @@ $presets = [
         'coatStyle'   => 'single',
         'coatColor'   => 'Forest Emerald',
         'shirtColor'  => 'Soft Ivory',
-        'trouserColor'=> 'Matching Coat',
+        'trouserColor' => 'Matching Coat',
         'hasVest'     => true,
         'vestColor'   => 'Poruwa Ivory',
         'neckStyle'   => 'tie',
@@ -207,8 +240,7 @@ require __DIR__ . '/includes/page-banner.php';
             class="studio-layout"
             id="suitStudioRoot"
             data-whatsapp="<?= e(WHATSAPP_NUMBER) ?>"
-            data-presets="<?= e(json_encode($presets, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) ?>"
-        >
+            data-presets="<?= e(json_encode($presets, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) ?>">
             <!-- LEFT: LIVE LAYERED TAILOR MANNEQUIN -->
             <div class="studio-stage-card">
                 <div class="studio-stage-header">
@@ -217,6 +249,13 @@ require __DIR__ . '/includes/page-banner.php';
                         <h2 class="studio-stage-title" id="studioCurrentPresetLabel">Uncle Danborg Crimson</h2>
                     </div>
                     <div class="studio-stage-tools">
+                        <button type="button" class="studio-tool-btn" id="studioSpinBtn" title="Auto-rotate 360° turntable">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 12a9 9 0 1 1-3-6.7" />
+                                <polyline points="21 3 21 9 15 9" />
+                            </svg>
+                            <span>360° Spin</span>
+                        </button>
                         <button type="button" class="studio-tool-btn" id="studioZoomBtn" title="Toggle close-up chest & collar inspection">
                             <?= svg_icon('eye', 'icon') ?>
                             <span>Close-Up</span>
@@ -234,13 +273,16 @@ require __DIR__ . '/includes/page-banner.php';
                 <div class="studio-stage-canvas" id="studioStageCanvas">
                     <div class="studio-stage-glow" aria-hidden="true"></div>
                     <div class="studio-atelier-frame" aria-hidden="true"></div>
+                    <div class="studio-stage-hud">
+                        <span class="studio-angle-pill" id="studioAngleBadge">0&deg; &bull; Front View</span>
+                        <span class="studio-drag-hint">Drag to rotate 360&deg;</span>
+                    </div>
                     <svg
                         id="suitMannequinSvg"
                         class="studio-mannequin-svg"
-                        viewBox="0 0 420 760"
+                        viewBox="0 -42 420 805"
                         role="img"
-                        aria-label="Live interactive tailored suit mannequin preview"
-                    >
+                        aria-label="Live 360 degree interactive tailored suit mannequin preview">
                         <defs>
                             <pattern id="suitFabricWeave" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                                 <line x1="0" y1="0" x2="0" y2="6" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1" />
@@ -253,7 +295,7 @@ require __DIR__ . '/includes/page-banner.php';
                                 <stop offset="100%" stop-color="#000000" stop-opacity="0.26" />
                             </linearGradient>
                             <linearGradient id="satinLapelSheen" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24" />
                                 <stop offset="45%" stop-color="#ffffff" stop-opacity="0.04" />
                                 <stop offset="100%" stop-color="#000000" stop-opacity="0.25" />
                             </linearGradient>
@@ -266,179 +308,40 @@ require __DIR__ . '/includes/page-banner.php';
                                 <stop offset="0%" stop-color="#000000" stop-opacity="0.72" />
                                 <stop offset="100%" stop-color="#000000" stop-opacity="0" />
                             </radialGradient>
+                            <filter id="softSkinBlur" x="-25%" y="-25%" width="150%" height="150%">
+                                <feGaussianBlur stdDeviation="2.6" />
+                            </filter>
+                            <filter id="subtleFacialShadow" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="1.4" />
+                            </filter>
                         </defs>
-
-                        <!-- Floor & Mannequin Stand -->
-                        <ellipse cx="210" cy="726" rx="135" ry="18" fill="url(#stageShadowGrad)" />
-                        <rect x="206" y="455" width="8" height="252" rx="3" fill="url(#metalStandGrad)" opacity="0.55" />
-                        <ellipse cx="210" cy="712" rx="58" ry="8" fill="#18191e" stroke="#484d58" stroke-width="1.5" />
-
-                        <!-- Dress Shoes (Layer 1) -->
-                        <g id="svgShoesGroup">
-                            <!-- Left Shoe -->
-                            <path id="svgShoeLeft" d="M138 666 L184 666 L185 696 C185 707 154 712 126 708 C115 706 114 696 124 686 Z" fill="#131418" />
-                            <path id="svgShoeSoleLeft" d="M117 703 C128 711 162 712 185 704 L185 710 C162 717 126 716 117 708 Z" fill="#050507" />
-                            <path id="svgShoeSheenLeft" d="M126 690 C138 684 156 684 168 688" fill="none" stroke="#3b3f4b" stroke-width="2" stroke-linecap="round" opacity="0.65" />
-
-                            <!-- Right Shoe -->
-                            <path id="svgShoeRight" d="M236 666 L282 666 L296 686 C306 696 305 706 294 708 C266 712 235 707 235 696 Z" fill="#131418" />
-                            <path id="svgShoeSoleRight" d="M235 704 C258 712 292 711 303 703 L303 708 C294 716 258 717 235 710 Z" fill="#050507" />
-                            <path id="svgShoeSheenRight" d="M252 688 C264 684 282 684 294 690" fill="none" stroke="#3b3f4b" stroke-width="2" stroke-linecap="round" opacity="0.65" />
-                        </g>
-
-                        <!-- Trousers (Layer 2) -->
-                        <g id="svgTrousersGroup">
-                            <path id="svgTrouserLeft" d="M138 358 L210 358 L206 472 L187 678 L137 676 L133 470 Z" fill="#141519" />
-                            <path id="svgTrouserRight" d="M210 358 L282 358 L287 470 L283 676 L233 678 L214 472 Z" fill="#141519" />
-                            <!-- Shading & Press Creases -->
-                            <path d="M138 358 L210 358 L206 472 L187 678 L137 676 L133 470 Z" fill="url(#suitDepthGrad)" pointer-events="none" />
-                            <path d="M210 358 L282 358 L287 470 L283 676 L233 678 L214 472 Z" fill="url(#suitDepthGrad)" pointer-events="none" />
-                            <line x1="163" y1="395" x2="162" y2="672" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1.3" />
-                            <line x1="257" y1="395" x2="258" y2="672" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1.3" />
-                            <line x1="137" y1="673" x2="187" y2="675" stroke="#000000" stroke-opacity="0.35" stroke-width="2" />
-                            <line x1="233" y1="675" x2="283" y2="673" stroke="#000000" stroke-opacity="0.35" stroke-width="2" />
-                        </g>
-
-                        <!-- Leather Belt & Buckle (Layer 3) -->
-                        <g id="svgBeltGroup">
-                            <rect id="svgBeltStrap" x="137" y="346" width="146" height="16" rx="2" fill="#131418" stroke="#000000" stroke-opacity="0.35" />
-                            <rect id="svgBeltLoopL" x="163" y="345" width="7" height="18" rx="1.5" fill="#1c1d23" />
-                            <rect id="svgBeltLoopR" x="250" y="345" width="7" height="18" rx="1.5" fill="#1c1d23" />
-                            <rect id="svgBeltBuckle" x="197" y="344" width="26" height="20" rx="3" fill="none" stroke="#c9cdd6" stroke-width="3" />
-                            <line id="svgBeltProng" x1="210" y1="354" x2="221" y2="354" stroke="#c9cdd6" stroke-width="2.2" />
-                        </g>
-
-                        <!-- Tailor's Mannequin Neck Finial & Shoulders (Layer 4) -->
-                        <g id="svgDummyNeckGroup">
-                            <!-- Brass Finial Cap -->
-                            <ellipse cx="210" cy="40" rx="22" ry="6" fill="#9c7b43" />
-                            <path d="M188 40 L188 54 C188 59 232 59 232 54 L232 40 Z" fill="#6f5327" />
-                            <ellipse cx="210" cy="40" rx="14" ry="4" fill="#cfb076" />
-                            <!-- Linen Mannequin Neck -->
-                            <path d="M182 54 L238 54 L245 106 L175 106 Z" fill="#c9bfa9" />
-                            <path d="M182 54 L238 54 L245 106 L175 106 Z" fill="url(#suitDepthGrad)" />
-                        </g>
-
-                        <!-- Shirt Body, Collar & Visible Cuffs (Layer 5) -->
-                        <g id="svgShirtGroup">
-                            <path id="svgShirtBody" d="M174 96 L246 96 L258 348 L162 348 Z" fill="#f8f9fb" />
-                            <!-- Shirt Placket & Micro Buttons -->
-                            <line x1="210" y1="126" x2="210" y2="346" stroke="#000000" stroke-opacity="0.12" stroke-width="1.5" />
-                            <circle cx="210" cy="148" r="2.2" fill="#d1d5de" />
-                            <circle cx="210" cy="184" r="2.2" fill="#d1d5de" />
-                            <circle cx="210" cy="220" r="2.2" fill="#d1d5de" />
-                            <circle cx="210" cy="256" r="2.2" fill="#d1d5de" />
-                            <!-- Shirt Collar Leaves -->
-                            <path id="svgShirtCollarL" d="M181 95 L209 116 L186 135 L168 112 Z" fill="#f8f9fb" stroke="#000000" stroke-opacity="0.15" />
-                            <path id="svgShirtCollarR" d="M239 95 L211 116 L234 135 L252 112 Z" fill="#f8f9fb" stroke="#000000" stroke-opacity="0.15" />
-                            <!-- Shirt Cuffs peeking from sleeves -->
-                            <path id="svgCuffLeft" d="M84 374 L117 379 L115 397 L82 392 Z" fill="#f8f9fb" stroke="#000000" stroke-opacity="0.14" />
-                            <path id="svgCuffRight" d="M303 379 L336 374 L338 392 L305 397 Z" fill="#f8f9fb" stroke="#000000" stroke-opacity="0.14" />
-                        </g>
-
-                        <!-- Wristwatch on Viewer-Right / Left Wrist Cuff (Layer 6) -->
-                        <g id="svgWatchGroup">
-                            <rect id="svgWatchStrap" x="303" y="381" width="35" height="9" rx="2" transform="rotate(-7 320 385)" fill="#1a1817" />
-                            <circle id="svgWatchBezel" cx="321" cy="385" r="10.5" fill="#d19a78" stroke="#000000" stroke-opacity="0.35" stroke-width="1" />
-                            <circle id="svgWatchDial" cx="321" cy="385" r="7.5" fill="#14151a" />
-                            <line x1="321" y1="385" x2="321" y2="380" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.2" stroke-linecap="round" />
-                            <line x1="321" y1="385" x2="325" y2="386" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.1" stroke-linecap="round" />
-                        </g>
-
-                        <!-- Neckwear (Layer 7: Silk Necktie or Bow Tie) -->
-                        <g id="svgNecktieGroup">
-                            <path id="svgTieKnot" d="M202 114 L218 114 L215 130 L205 130 Z" fill="#b91c2b" />
-                            <path id="svgTieBlade" d="M205 130 L215 130 L220 282 L210 296 L200 282 Z" fill="#b91c2b" />
-                            <path d="M205 130 L210 130 L210 296 L200 282 Z" fill="#000000" fill-opacity="0.16" />
-                            <line x1="204" y1="127" x2="216" y2="127" stroke="#000000" stroke-opacity="0.22" stroke-width="1" />
-                        </g>
-
-                        <g id="svgBowtieGroup" style="display: none;">
-                            <path id="svgBowLeft" d="M206 116 L181 106 C177 113 177 123 181 128 L206 120 Z" fill="#16171c" />
-                            <path id="svgBowRight" d="M214 116 L239 106 C243 113 243 123 239 128 L214 120 Z" fill="#16171c" />
-                            <rect id="svgBowKnot" x="204" y="112" width="12" height="12" rx="3" fill="#16171c" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.8" />
-                        </g>
-
-                        <!-- Waistcoat / 3-Piece Vest (Layer 8) -->
-                        <g id="svgWaistcoatGroup">
-                            <path
-                                id="svgWaistcoatBody"
-                                d="M161 124 L182 115 L210 202 L238 115 L259 124 L268 352 L219 352 L210 335 L201 352 L152 352 Z"
-                                fill="#17181d"
-                            />
-                            <path d="M161 124 L182 115 L210 202 L238 115 L259 124 L268 352 L219 352 L210 335 L201 352 L152 352 Z" fill="url(#suitDepthGrad)" />
-                            <line x1="210" y1="202" x2="210" y2="335" stroke="#000000" stroke-opacity="0.35" stroke-width="1.5" />
-                            <circle cx="210" cy="222" r="3" fill="#2d3039" stroke="#ffffff" stroke-opacity="0.22" />
-                            <circle cx="210" cy="250" r="3" fill="#2d3039" stroke="#ffffff" stroke-opacity="0.22" />
-                            <circle cx="210" cy="278" r="3" fill="#2d3039" stroke="#ffffff" stroke-opacity="0.22" />
-                            <circle cx="210" cy="306" r="3" fill="#2d3039" stroke="#ffffff" stroke-opacity="0.22" />
-                        </g>
-
-                        <!-- Bespoke Coat / Jacket (Layer 9) -->
-                        <g id="svgCoatGroup">
-                            <!-- Outer Sleeves -->
-                            <path id="svgSleeveLeft" d="M114 128 C96 144 82 252 80 374 L120 381 L138 228 Z" fill="#7c1722" />
-                            <path id="svgSleeveRight" d="M306 128 C324 144 338 252 340 374 L300 381 L282 228 Z" fill="#7c1722" />
-                            <path d="M114 128 C96 144 82 252 80 374 L120 381 L138 228 Z" fill="url(#suitDepthGrad)" pointer-events="none" />
-                            <path d="M306 128 C324 144 338 252 340 374 L300 381 L282 228 Z" fill="url(#suitDepthGrad)" pointer-events="none" />
-
-                            <!-- Coat Torso Panels (Single-Breasted / Tuxedo Base) -->
-                            <path id="svgCoatLeft" d="M114 128 C132 110 158 100 176 98 L210 245 L210 426 L186 436 L121 428 L135 224 Z" fill="#7c1722" />
-                            <path id="svgCoatRight" d="M306 128 C288 110 262 100 244 98 L210 245 L210 426 L234 436 L299 428 L285 224 Z" fill="#7c1722" />
-
-                            <!-- Double-Breasted Overlap Front (Toggled only in double-breasted mode) -->
-                            <path id="svgCoatOverlap" d="M188 210 L238 210 L244 434 L188 434 Z" fill="#7c1722" style="display: none;" />
-
-                            <!-- Shading Overlays & Fine Wool Texture -->
-                            <path d="M114 128 C132 110 158 100 176 98 L210 245 L210 426 L186 436 L121 428 L135 224 Z" fill="url(#suitFabricWeave)" pointer-events="none" />
-                            <path d="M306 128 C288 110 262 100 244 98 L210 245 L210 426 L234 436 L299 428 L285 224 Z" fill="url(#suitFabricWeave)" pointer-events="none" />
-                            <path d="M114 128 C132 110 158 100 176 98 L210 245 L210 426 L186 436 L121 428 L135 224 Z" fill="url(#suitDepthGrad)" pointer-events="none" />
-                            <path d="M306 128 C288 110 262 100 244 98 L210 245 L210 426 L234 436 L299 428 L285 224 Z" fill="url(#suitDepthGrad)" pointer-events="none" />
-
-                            <!-- Tailored Waist Darts & Kissing Sleeve Cuff Buttons -->
-                            <line x1="158" y1="215" x2="155" y2="314" stroke="#000000" stroke-opacity="0.18" stroke-width="1.2" />
-                            <line x1="262" y1="215" x2="265" y2="314" stroke="#000000" stroke-opacity="0.18" stroke-width="1.2" />
-                            <circle cx="88" cy="346" r="2.1" fill="#18191e" stroke="#ffffff" stroke-opacity="0.22" />
-                            <circle cx="87" cy="355" r="2.1" fill="#18191e" stroke="#ffffff" stroke-opacity="0.22" />
-                            <circle cx="86" cy="364" r="2.1" fill="#18191e" stroke="#ffffff" stroke-opacity="0.22" />
-                            <circle cx="332" cy="346" r="2.1" fill="#18191e" stroke="#ffffff" stroke-opacity="0.22" />
-                            <circle cx="333" cy="355" r="2.1" fill="#18191e" stroke="#ffffff" stroke-opacity="0.22" />
-                            <circle cx="334" cy="364" r="2.1" fill="#18191e" stroke="#ffffff" stroke-opacity="0.22" />
-
-                            <!-- Coat Lapels (Notch vs Peak Satin) -->
-                            <path id="svgLapelLeft" d="M176 98 L149 144 L166 154 L154 166 L210 245 L186 112 Z" fill="#911c29" />
-                            <path id="svgLapelRight" d="M244 98 L271 144 L254 154 L266 166 L210 245 L234 112 Z" fill="#911c29" />
-                            <path id="svgLapelSatinOverlay" d="" fill="url(#satinLapelSheen)" style="display: none;" pointer-events="none" />
-
-                            <!-- Breast Welt Pocket & Lower Flap Pockets -->
-                            <path d="M241 196 L276 202 L274 209 L239 203 Z" fill="#000000" fill-opacity="0.28" />
-                            <path d="M137 318 L184 323 L183 331 L136 326 Z" fill="#000000" fill-opacity="0.24" />
-                            <path d="M236 323 L283 318 L284 326 L237 331 Z" fill="#000000" fill-opacity="0.24" />
-
-                            <!-- Coat Center Vent & Stitch Line -->
-                            <line x1="210" y1="245" x2="210" y2="426" stroke="#000000" stroke-opacity="0.3" stroke-width="1.6" />
-
-                            <!-- Pocket Square (Layer 10 inside Coat Welt Pocket) -->
-                            <path id="svgPocketSquare" d="M244 196 L252 178 L263 187 L271 180 L274 201 Z" fill="#f8f9fb" stroke="#000000" stroke-opacity="0.14" stroke-width="0.8" />
-
-                            <!-- Jacket Buttons per Cut -->
-                            <g id="svgCoatButtonsSingle">
-                                <circle cx="204" cy="256" r="4.5" fill="#18191e" stroke="#ffffff" stroke-opacity="0.26" />
-                                <circle cx="204" cy="306" r="4.5" fill="#18191e" stroke="#ffffff" stroke-opacity="0.26" />
-                            </g>
-                            <g id="svgCoatButtonsTux" style="display: none;">
-                                <circle cx="204" cy="264" r="5" fill="#111216" stroke="#ffffff" stroke-opacity="0.3" />
-                            </g>
-                            <g id="svgCoatButtonsDouble" style="display: none;">
-                                <circle cx="188" cy="236" r="4.2" fill="#18191e" stroke="#ffffff" stroke-opacity="0.28" />
-                                <circle cx="232" cy="236" r="4.2" fill="#18191e" stroke="#ffffff" stroke-opacity="0.28" />
-                                <circle cx="188" cy="280" r="4.2" fill="#18191e" stroke="#ffffff" stroke-opacity="0.28" />
-                                <circle cx="232" cy="280" r="4.2" fill="#18191e" stroke="#ffffff" stroke-opacity="0.28" />
-                                <circle cx="188" cy="324" r="4.2" fill="#18191e" stroke="#ffffff" stroke-opacity="0.28" />
-                                <circle cx="232" cy="324" r="4.2" fill="#18191e" stroke="#ffffff" stroke-opacity="0.28" />
-                            </g>
-                        </g>
+                        <g id="svgTurntableGroup"></g>
+                        <g id="svgMannequinScene"></g>
                     </svg>
+                </div>
+
+                <!-- Interactive 360° Turntable Bar -->
+                <div class="studio-turntable-bar">
+                    <div class="studio-turntable-slider-row">
+                        <span class="studio-turntable-tag">360&deg; View</span>
+                        <input
+                            type="range"
+                            id="studioAngleRange"
+                            class="studio-angle-range"
+                            min="0"
+                            max="359"
+                            value="0"
+                            aria-label="Rotate suit 360 degrees" />
+                        <span class="studio-turntable-deg" id="studioAngleDeg">0&deg;</span>
+                    </div>
+                    <div class="studio-angle-presets">
+                        <button type="button" class="studio-angle-btn is-active" data-angle="0">Front 0&deg;</button>
+                        <button type="button" class="studio-angle-btn" data-angle="45">3/4 Right</button>
+                        <button type="button" class="studio-angle-btn" data-angle="90">Side 90&deg;</button>
+                        <button type="button" class="studio-angle-btn" data-angle="180">Back 180&deg;</button>
+                        <button type="button" class="studio-angle-btn" data-angle="270">Watch Side</button>
+                        <button type="button" class="studio-angle-btn" data-angle="315">3/4 Left</button>
+                    </div>
                 </div>
 
                 <!-- Concise Live Spec Chips -->
@@ -467,8 +370,7 @@ require __DIR__ . '/includes/page-banner.php';
                             <button
                                 type="button"
                                 class="studio-preset-btn <?= $index === 0 ? 'is-active' : '' ?>"
-                                data-preset-index="<?= $index ?>"
-                            >
+                                data-preset-index="<?= $index ?>">
                                 <span class="studio-preset-dots" aria-hidden="true">
                                     <i style="background: <?= e($presetCoatHex) ?>;"></i>
                                     <i style="background: <?= e($presetTieHex) ?>;"></i>
@@ -510,8 +412,7 @@ require __DIR__ . '/includes/page-banner.php';
                                     class="studio-choice-card <?= $style['id'] === 'single' ? 'is-active' : '' ?>"
                                     data-control="coatStyle"
                                     data-value="<?= e($style['id']) ?>"
-                                    data-label="<?= e($style['name']) ?>"
-                                >
+                                    data-label="<?= e($style['name']) ?>">
                                     <svg class="studio-cut-icon" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <?php if ($style['id'] === 'single'): ?>
                                             <path d="M9 4 L5 28 H16 L18 16 L20 28 H31 L27 4 L21 4 L18 14 L15 4 Z" />
@@ -525,8 +426,10 @@ require __DIR__ . '/includes/page-banner.php';
                                         <?php else: ?>
                                             <path d="M9 4 L5 28 H31 L27 4 L21 4 L18 12 L15 4 Z" />
                                             <path d="M11 6 L18 13 L25 6" />
-                                            <circle cx="14.5" cy="18" r="0.8" fill="currentColor" /><circle cx="21.5" cy="18" r="0.8" fill="currentColor" />
-                                            <circle cx="14.5" cy="23" r="0.8" fill="currentColor" /><circle cx="21.5" cy="23" r="0.8" fill="currentColor" />
+                                            <circle cx="14.5" cy="18" r="0.8" fill="currentColor" />
+                                            <circle cx="21.5" cy="18" r="0.8" fill="currentColor" />
+                                            <circle cx="14.5" cy="23" r="0.8" fill="currentColor" />
+                                            <circle cx="21.5" cy="23" r="0.8" fill="currentColor" />
                                         <?php endif; ?>
                                     </svg>
                                     <strong><?= e($style['name']) ?></strong>
@@ -552,8 +455,7 @@ require __DIR__ . '/includes/page-banner.php';
                                     data-shade="<?= e($color['shade']) ?>"
                                     data-lapel="<?= e($color['lapel']) ?>"
                                     title="<?= e($color['name']) ?>"
-                                    aria-label="<?= e($color['name']) ?>"
-                                >
+                                    aria-label="<?= e($color['name']) ?>">
                                     <span class="studio-swatch-dot" style="background: <?= e($color['hex']) ?>;"></span>
                                 </button>
                             <?php endforeach; ?>
@@ -578,8 +480,7 @@ require __DIR__ . '/includes/page-banner.php';
                                     data-hex="<?= e($color['hex']) ?>"
                                     data-shade="<?= e($color['shade']) ?>"
                                     title="<?= e($color['name']) ?>"
-                                    aria-label="<?= e($color['name']) ?>"
-                                >
+                                    aria-label="<?= e($color['name']) ?>">
                                     <span class="studio-swatch-dot" style="background: <?= e($color['hex']) ?>;"></span>
                                 </button>
                             <?php endforeach; ?>
@@ -610,12 +511,10 @@ require __DIR__ . '/includes/page-banner.php';
                                         data-name="<?= e($color['name']) ?>"
                                         data-hex="<?= e($color['hex']) ?>"
                                         title="<?= e($color['name']) ?>"
-                                        aria-label="<?= e($color['name']) ?>"
-                                    >
+                                        aria-label="<?= e($color['name']) ?>">
                                         <span
                                             class="studio-swatch-dot <?= $color['hex'] === 'match' ? 'is-match' : '' ?>"
-                                            style="<?= $color['hex'] !== 'match' ? 'background:' . e($color['hex']) . ';' : '' ?>"
-                                        ></span>
+                                            style="<?= $color['hex'] !== 'match' ? 'background:' . e($color['hex']) . ';' : '' ?>"></span>
                                     </button>
                                 <?php endforeach; ?>
                             </div>
@@ -639,12 +538,10 @@ require __DIR__ . '/includes/page-banner.php';
                                     data-name="<?= e($color['name']) ?>"
                                     data-hex="<?= e($color['hex']) ?>"
                                     title="<?= e($color['name']) ?>"
-                                    aria-label="<?= e($color['name']) ?>"
-                                >
+                                    aria-label="<?= e($color['name']) ?>">
                                     <span
                                         class="studio-swatch-dot <?= $color['hex'] === 'match' ? 'is-match' : '' ?>"
-                                        style="<?= $color['hex'] !== 'match' ? 'background:' . e($color['hex']) . ';' : '' ?>"
-                                    ></span>
+                                        style="<?= $color['hex'] !== 'match' ? 'background:' . e($color['hex']) . ';' : '' ?>"></span>
                                 </button>
                             <?php endforeach; ?>
                         </div>
@@ -659,8 +556,7 @@ require __DIR__ . '/includes/page-banner.php';
                                     class="studio-pill-choice <?= $style['id'] === 'tie' ? 'is-active' : '' ?>"
                                     data-control="neckStyle"
                                     data-value="<?= e($style['id']) ?>"
-                                    data-label="<?= e($style['name']) ?>"
-                                >
+                                    data-label="<?= e($style['name']) ?>">
                                     <?= e($style['name']) ?>
                                 </button>
                             <?php endforeach; ?>
@@ -681,8 +577,7 @@ require __DIR__ . '/includes/page-banner.php';
                                     data-name="<?= e($color['name']) ?>"
                                     data-hex="<?= e($color['hex']) ?>"
                                     title="<?= e($color['name']) ?>"
-                                    aria-label="<?= e($color['name']) ?>"
-                                >
+                                    aria-label="<?= e($color['name']) ?>">
                                     <span class="studio-swatch-dot" style="background: <?= e($color['hex']) ?>;"></span>
                                 </button>
                             <?php endforeach; ?>
@@ -703,12 +598,10 @@ require __DIR__ . '/includes/page-banner.php';
                                     data-name="<?= e($color['name']) ?>"
                                     data-hex="<?= e($color['hex']) ?>"
                                     title="<?= e($color['name']) ?>"
-                                    aria-label="<?= e($color['name']) ?>"
-                                >
+                                    aria-label="<?= e($color['name']) ?>">
                                     <span
                                         class="studio-swatch-dot <?= $color['hex'] === 'none' ? 'is-none' : '' ?>"
-                                        style="<?= $color['hex'] !== 'none' ? 'background:' . e($color['hex']) . ';' : '' ?>"
-                                    ></span>
+                                        style="<?= $color['hex'] !== 'none' ? 'background:' . e($color['hex']) . ';' : '' ?>"></span>
                                 </button>
                             <?php endforeach; ?>
                         </div>
@@ -733,8 +626,7 @@ require __DIR__ . '/includes/page-banner.php';
                                     data-sole="<?= e($color['sole']) ?>"
                                     data-highlight="<?= e($color['highlight']) ?>"
                                     title="<?= e($color['name']) ?>"
-                                    aria-label="<?= e($color['name']) ?>"
-                                >
+                                    aria-label="<?= e($color['name']) ?>">
                                     <span class="studio-swatch-dot" style="background: <?= e($color['hex']) ?>;"></span>
                                 </button>
                             <?php endforeach; ?>
@@ -755,12 +647,10 @@ require __DIR__ . '/includes/page-banner.php';
                                     data-name="<?= e($watch['name']) ?>"
                                     data-bezel="<?= e($watch['bezel']) ?>"
                                     data-dial="<?= e($watch['dial']) ?>"
-                                    data-strap="<?= e($watch['strap']) ?>"
-                                >
+                                    data-strap="<?= e($watch['strap']) ?>">
                                     <span
                                         class="studio-watch-preview <?= $watch['bezel'] === 'none' ? 'is-none' : '' ?>"
-                                        style="<?= $watch['bezel'] !== 'none' ? 'border-color:' . e($watch['bezel']) . '; background:' . e($watch['dial']) . ';' : '' ?>"
-                                    ></span>
+                                        style="<?= $watch['bezel'] !== 'none' ? 'border-color:' . e($watch['bezel']) . '; background:' . e($watch['dial']) . ';' : '' ?>"></span>
                                     <span><?= e($watch['name']) ?></span>
                                 </button>
                             <?php endforeach; ?>
@@ -786,16 +676,14 @@ require __DIR__ . '/includes/page-banner.php';
                             target="_blank"
                             rel="noopener noreferrer"
                             class="btn btn-outline btn-whatsapp btn-block"
-                            id="studioWhatsappBtn"
-                        >
+                            id="studioWhatsappBtn">
                             <?= svg_icon('whatsapp', 'btn-icon') ?>
                             <span>Send Look to WhatsApp</span>
                         </a>
                         <a
                             href="contact.php"
                             class="btn btn-primary btn-block"
-                            id="studioContactBtn"
-                        >
+                            id="studioContactBtn">
                             <?= svg_icon('calendar', 'btn-icon') ?>
                             <span>Book Fitting for This Look</span>
                         </a>

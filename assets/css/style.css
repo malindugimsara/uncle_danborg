@@ -5027,69 +5027,86 @@ textarea.form-control {
 
 .studio-stage-header {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
     padding: 1.15rem 1.35rem;
-    background: #141419;
+    background: linear-gradient(180deg, #17171d 0%, #131318 100%);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .studio-stage-kicker {
     display: block;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--accent-red);
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.22rem;
 }
 
 .studio-stage-title {
     margin: 0;
-    font-size: 1.25rem;
-    line-height: 1.2;
+    font-size: 1.24rem;
+    line-height: 1.25;
     color: #ffffff;
 }
 
 .studio-stage-tools {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.45rem;
 }
 
 .studio-tool-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    padding: 0.48rem 0.78rem;
-    border-radius: 5px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(255, 255, 255, 0.04);
+    justify-content: center;
+    gap: 0.38rem;
+    height: 36px;
+    padding: 0 0.65rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    background: rgba(255, 255, 255, 0.045);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
     color: #e4e4e7;
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 600;
+    white-space: nowrap;
     cursor: pointer;
-    transition: border-color var(--transition), background var(--transition), color var(--transition);
+    transition: border-color var(--transition), background var(--transition), color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
 
 .studio-tool-btn .icon {
     width: 14px;
     height: 14px;
+    flex-shrink: 0;
     color: var(--accent-red);
+    transition: color var(--transition);
 }
 
-.studio-tool-btn:hover,
+.studio-tool-btn:hover {
+    border-color: rgba(200, 30, 43, 0.68);
+    background: rgba(200, 30, 43, 0.14);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
 .studio-tool-btn.is-active {
-    border-color: var(--accent-red);
-    background: rgba(200, 30, 43, 0.18);
+    background: linear-gradient(135deg, #c81e2b 0%, #991320 100%);
+    border-color: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+    box-shadow: 0 6px 16px -4px rgba(200, 30, 43, 0.55);
+}
+
+.studio-tool-btn.is-active .icon {
     color: #ffffff;
 }
 
 .studio-stage-canvas {
     position: relative;
     overflow: hidden;
-    padding: 1.75rem 1.25rem 1.25rem;
+    padding: 2.35rem 1.25rem 1.15rem;
     background:
         radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--studio-coat-glow, #7c1722) 22%, transparent), transparent 64%),
         radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, 0.06) 0%, rgba(16, 16, 20, 0) 64%),
@@ -5097,6 +5114,49 @@ textarea.form-control {
     display: flex;
     justify-content: center;
     align-items: center;
+    cursor: grab;
+    user-select: none;
+    touch-action: pan-y;
+}
+
+.studio-stage-canvas.is-dragging {
+    cursor: grabbing;
+}
+
+.studio-stage-hud {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    right: 14px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    pointer-events: none;
+}
+
+.studio-angle-pill {
+    font-size: 0.71rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #ffffff;
+    background: rgba(16, 16, 22, 0.85);
+    border: 1px solid rgba(200, 30, 43, 0.55);
+    padding: 0.24rem 0.65rem;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+}
+
+.studio-drag-hint {
+    font-size: 0.69rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.62);
+    background: rgba(16, 16, 22, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.24rem 0.6rem;
+    border-radius: 999px;
 }
 
 .studio-atelier-frame {
@@ -5134,10 +5194,100 @@ textarea.form-control {
     transform: scale(1.48);
 }
 
-.studio-mannequin-svg path,
-.studio-mannequin-svg rect,
-.studio-mannequin-svg circle {
-    transition: fill 0.24s ease, stroke 0.24s ease;
+.studio-turntable-bar {
+    padding: 0.85rem 1.25rem;
+    background: #111116;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 0.62rem;
+}
+
+.studio-turntable-slider-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.studio-turntable-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-red);
+    white-space: nowrap;
+}
+
+.studio-angle-range {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1;
+    height: 5px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(200, 30, 43, 0.65), rgba(255, 255, 255, 0.18), rgba(200, 30, 43, 0.65));
+    outline: none;
+    cursor: pointer;
+}
+
+.studio-angle-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent-red);
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 10px rgba(200, 30, 43, 0.7);
+    cursor: grab;
+}
+
+.studio-angle-range::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent-red);
+    border: 2px solid #ffffff;
+    cursor: grab;
+}
+
+.studio-turntable-deg {
+    min-width: 36px;
+    text-align: right;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+}
+
+.studio-angle-presets {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.35rem;
+}
+
+.studio-angle-btn {
+    padding: 0.36rem 0.25rem;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #181820;
+    color: var(--text-muted);
+    font-size: 0.69rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+    transition: border-color var(--transition), background var(--transition), color var(--transition);
+}
+
+.studio-angle-btn:hover {
+    border-color: rgba(200, 30, 43, 0.55);
+    color: #ffffff;
+}
+
+.studio-angle-btn.is-active {
+    background: rgba(200, 30, 43, 0.22);
+    border-color: var(--accent-red);
+    color: #ffffff;
 }
 
 .studio-live-specs {
@@ -5703,14 +5853,11 @@ textarea.form-control {
     }
 
     .studio-stage-header {
-        flex-direction: column;
-        align-items: flex-start;
         padding: 1rem;
     }
 
     .studio-stage-tools {
-        width: 100%;
-        flex-wrap: wrap;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .studio-controls-card {
@@ -5719,6 +5866,14 @@ textarea.form-control {
 
     .studio-presets {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .studio-angle-presets {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .studio-turntable-bar {
+        padding: 0.75rem 1rem;
     }
 
     .studio-tabs {
