@@ -144,6 +144,20 @@
         }).join('');
     }
 
+    function liftColor(hex, delta) {
+        if (!hex || hex.charAt(0) !== '#') return hex;
+        var clean = hex.slice(1);
+        if (clean.length === 3) {
+            clean = clean[0] + clean[0] + clean[1] + clean[1] + clean[2] + clean[2];
+        }
+        var r = clamp(parseInt(clean.slice(0, 2), 16) + delta, 0, 255);
+        var g = clamp(parseInt(clean.slice(2, 4), 16) + delta, 0, 255);
+        var b = clamp(parseInt(clean.slice(4, 6), 16) + delta, 0, 255);
+        return '#' + [r, g, b].map(function (v) {
+            return ('0' + v.toString(16)).slice(-2);
+        }).join('');
+    }
+
     function el(tag, attrs, parent) {
         var node = document.createElementNS(SVG_NS, tag);
         if (attrs) {
@@ -269,87 +283,96 @@
             stroke: '#000000', 'stroke-opacity': 0.38, 'stroke-width': 2
         }, legG);
 
-        // 3D Projected Oxford Shoe (Heel at z=-22, Toe at z=+52)
-        var shoeFill = farTint < 1 ? shadeColor(state.shoeColor.hex, 0.88) : state.shoeColor.hex;
+        // Smooth Bespoke Italian Oxford Dress Shoe (Front, 3/4, Side Profile & Rear Heel)
+        var shoeFill = farTint < 1 ? shadeColor(state.shoeColor.hex, 0.86) : state.shoeColor.hex;
         var soleFill = state.shoeColor.sole;
-        var toeDx = dxShoe + side * 6;
-        var outerDx = dxShoe + side * 17;
-        var innerDx = dxShoe - side * 14;
+        var toeDx = dxShoe + side * 5;
+        var outerDx = dxShoe + side * 16;
+        var innerDx = dxShoe - side * 13;
 
-        var pHeelOut = [projX(dxShoe + side * 15, -22, c, s), 670];
-        var pHeelIn = [projX(dxShoe - side * 13, -22, c, s), 670];
-        var pAnkOut = [projX(outerDx, 15, c, s), 670];
-        var pAnkIn = [projX(innerDx, 15, c, s), 670];
-        var pToeTop = [projX(toeDx, 46, c, s), 693];
-        var pSoleToe = [projX(toeDx + side * 1, 51, c, s), 705];
-        var pSoleOut = [projX(outerDx, 16, c, s), 707];
-        var pSoleIn = [projX(innerDx, 16, c, s), 707];
-        var pHeelBotOut = [projX(dxShoe + side * 15, -22, c, s), 707];
-        var pHeelBotIn = [projX(dxShoe - side * 14, -22, c, s), 707];
+        var shoeD;
+        var soleD;
 
-        // Determine extreme outer silhouettes dynamically from projected points
-        var upperPts = [pHeelIn, pHeelOut, pAnkOut, pSoleOut, pSoleToe, pSoleIn, pAnkIn];
-        // Clean upper shoe silhouette hull: combine heel, instep & toe
-        var shoeBodyPts;
         if (Math.abs(s) > 0.35) {
-            // Side / 3/4 view highlights full length from heel counter to toe tip
-            var heelTopX = projX(dxShoe, -22, c, s);
-            var instepX = projX(dxShoe, 12, c, s);
-            var vampX = projX(toeDx, 34, c, s);
-            var toeX = projX(toeDx, 52, c, s);
-            var toeBackX = projX(dxShoe, -23, c, s);
-            shoeBodyPts = [
-                [heelTopX, 668],
-                [instepX, 670],
-                [vampX, 686],
-                [toeX, 697],
-                [toeX, 706],
-                [instepX, 706],
-                [toeBackX, 706]
-            ];
+            // Side / 3/4 view: curved instep, sleek almond toe box, stacked heel & arch cutout
+            var heelBackX = projX(dxShoe - side * 2, -23, c, s);
+            var heelFrontX = projX(dxShoe, -4, c, s);
+            var archMidX = projX(dxShoe + side * 1, 10, c, s);
+            var instepX = projX(dxShoe + side * 1, 14, c, s);
+            var vampX = projX(toeDx, 32, c, s);
+            var toeTipX = projX(toeDx + side * 1, 51, c, s);
+            var ballX = projX(toeDx, 36, c, s);
+
+            shoeD = 'M' + n(heelBackX) + ' 668 '
+                + 'L' + n(instepX) + ' 670 '
+                + 'C' + n(vampX) + ' 682 ' + n(toeTipX) + ' 689 ' + n(toeTipX) + ' 698 '
+                + 'C' + n(toeTipX) + ' 704 ' + n(ballX) + ' 705 ' + n(archMidX) + ' 705 '
+                + 'L' + n(heelFrontX) + ' 704 '
+                + 'L' + n(heelBackX) + ' 704 Z';
+
+            soleD = 'M' + n(heelBackX) + ' 703 '
+                + 'L' + n(heelFrontX) + ' 703 '
+                + 'L' + n(heelFrontX) + ' 710 '
+                + 'L' + n(heelBackX) + ' 710 Z '
+                + 'M' + n(heelFrontX) + ' 703 '
+                + 'Q' + n(archMidX) + ' 704 ' + n(ballX) + ' 704 '
+                + 'L' + n(toeTipX) + ' 702 '
+                + 'L' + n(toeTipX - (toeTipX > heelBackX ? 1 : -1)) + ' 707 '
+                + 'Q' + n(ballX) + ' 709 ' + n(heelFrontX) + ' 707 Z';
         } else if (c >= 0) {
-            // Front oxford silhouette
-            shoeBodyPts = [
-                [projX(innerDx, 10, c, s), 668],
-                [projX(outerDx, 10, c, s), 668],
-                [projX(outerDx + side * 3, 42, c, s), 698],
-                [projX(toeDx, 50, c, s), 707],
-                [projX(innerDx - side * 2, 42, c, s), 706]
-            ];
+            // Front / subtle 3/4 view: sleek rounded oxford toe box hugging sole flush
+            var xInTop  = projX(innerDx, 8, c, s);
+            var xOutTop = projX(outerDx, 8, c, s);
+            var xOutMid = projX(outerDx + side * 4.5, 34, c, s);
+            var xToeTip = projX(toeDx + side * 1.5, 50, c, s);
+            var xInMid  = projX(innerDx - side * 2.5, 34, c, s);
+
+            shoeD = 'M' + n(xInTop) + ' 668 '
+                + 'L' + n(xOutTop) + ' 668 '
+                + 'C' + n(xOutMid) + ' 683 ' + n(xOutMid) + ' 698 ' + n(xToeTip) + ' 705 '
+                + 'C' + n(xInMid) + ' 707 ' + n(xInMid) + ' 690 ' + n(xInTop) + ' 668 Z';
+
+            var sLeft = Math.min(xOutMid, xInMid, xToeTip);
+            var sRight = Math.max(xOutMid, xInMid, xToeTip);
+            soleD = 'M' + n(sLeft + 1) + ' 704 '
+                + 'Q' + n((sLeft + sRight) * 0.5) + ' 706 ' + n(sRight - 1) + ' 704 '
+                + 'L' + n(sRight - 1.5) + ' 709.5 '
+                + 'Q' + n((sLeft + sRight) * 0.5) + ' 711.5 ' + n(sLeft + 1.5) + ' 709.5 Z';
         } else {
-            // Back heel counter silhouette
-            shoeBodyPts = [
-                [projX(innerDx, -22, c, s), 668],
-                [projX(outerDx, -22, c, s), 668],
-                [projX(outerDx, -22, c, s), 706],
-                [projX(innerDx, -22, c, s), 706]
-            ];
+            // Back view: rounded sculpted heel counter resting flush on stacked heel
+            var xInBack  = projX(innerDx, -21, c, s);
+            var xOutBack = projX(outerDx, -21, c, s);
+            var bMidX    = (xInBack + xOutBack) * 0.5;
+            var bHalf    = Math.abs(xOutBack - xInBack) * 0.5;
+
+            shoeD = 'M' + n(bMidX - bHalf * 0.86) + ' 668 '
+                + 'L' + n(bMidX + bHalf * 0.86) + ' 668 '
+                + 'C' + n(bMidX + bHalf * 1.06) + ' 684 ' + n(bMidX + bHalf * 1.02) + ' 698 ' + n(bMidX + bHalf * 0.94) + ' 705 '
+                + 'Q' + n(bMidX) + ' 707 ' + n(bMidX - bHalf * 0.94) + ' 705 '
+                + 'C' + n(bMidX - bHalf * 1.02) + ' 698 ' + n(bMidX - bHalf * 1.06) + ' 684 ' + n(bMidX - bHalf * 0.86) + ' 668 Z';
+
+            soleD = 'M' + n(bMidX - bHalf * 0.95) + ' 704 L' + n(bMidX + bHalf * 0.95) + ' 704 '
+                + 'L' + n(bMidX + bHalf * 0.92) + ' 710.5 Q' + n(bMidX) + ' 712 ' + n(bMidX - bHalf * 0.92) + ' 710.5 Z';
         }
 
-        el('path', { d: polyD(shoeBodyPts), fill: shoeFill }, legG);
+        el('path', { d: shoeD, fill: shoeFill }, legG);
+        el('path', { d: shoeD, fill: 'url(#suitDepthGrad)', opacity: 0.65 }, legG);
+        el('path', { d: soleD, fill: soleFill }, legG);
 
-        // Sole Strip beneath shoe
-        var minShoeX = Math.min.apply(null, shoeBodyPts.map(function (p) { return p[0]; }));
-        var maxShoeX = Math.max.apply(null, shoeBodyPts.map(function (p) { return p[0]; }));
-        el('rect', {
-            x: n(minShoeX), y: 705,
-            width: n(Math.max(18, maxShoeX - minShoeX)), height: 5.5,
-            rx: 2, fill: soleFill
-        }, legG);
-
-        // Burnished toe sheen or rear heel seam
+        // Clean Cap-Toe Seam + Specular Leather Polish Sheen (Front & Side) or Heel Seam (Back)
         if (c > -0.35) {
+            var sheenX1 = projX(toeDx - side * 8, 35, c, s);
+            var sheenMid = projX(toeDx, 42, c, s);
+            var sheenX2 = projX(toeDx + side * 7, 41, c, s);
             el('path', {
-                d: 'M' + n(projX(toeDx - side * 6, 36, c, s)) + ' 690 Q'
-                    + n(projX(toeDx, 43, c, s)) + ' 688 '
-                    + n(projX(toeDx + side * 6, 44, c, s)) + ' 695',
+                d: 'M' + n(sheenX1) + ' 692 Q' + n(sheenMid) + ' 689 ' + n(sheenX2) + ' 694',
                 fill: 'none', stroke: state.shoeColor.highlight,
-                'stroke-width': 2, 'stroke-linecap': 'round', opacity: 0.72
+                'stroke-width': 1.8, 'stroke-linecap': 'round', opacity: 0.62
             }, legG);
         } else {
             el('line', {
                 x1: n(projX(dxShoe, -22, c, s)), y1: 670,
-                x2: n(projX(dxShoe, -22, c, s)), y2: 705,
+                x2: n(projX(dxShoe, -22, c, s)), y2: 704,
                 stroke: '#000000', 'stroke-opacity': 0.45, 'stroke-width': 1.4
             }, legG);
         }
@@ -510,17 +533,11 @@
             }, g);
         }
 
-        // Classic Tailor's Linen Mannequin Neck & Brass Finial (subtly forward ergonomic tilt)
+        // Clean Minimalist Linen Tailor's Mannequin Neck (no finial cap)
         var neckCxTop = CX + 3 * s;
         var neckCxBot = CX + 1.5 * s;
         var hwNeck = cylHalfW(29, 26, c, s);
         var neckG = el('g', {}, g);
-        el('ellipse', { cx: n(neckCxTop), cy: 40, rx: 21, ry: 5.8, fill: '#9c7b43' }, neckG);
-        el('path', {
-            d: 'M' + n(neckCxTop - 21) + ' 40 L' + n(neckCxTop - 21) + ' 54 C' + n(neckCxTop - 21) + ' 59 ' + n(neckCxTop + 21) + ' 59 ' + n(neckCxTop + 21) + ' 54 L' + n(neckCxTop + 21) + ' 40 Z',
-            fill: '#6f5327'
-        }, neckG);
-        el('ellipse', { cx: n(neckCxTop), cy: 40, rx: 13.5, ry: 3.8, fill: '#cfb076' }, neckG);
         el('path', {
             d: 'M' + n(neckCxTop - hwNeck * 0.92) + ' 54 L' + n(neckCxTop + hwNeck * 0.92) + ' 54 '
                 + 'L' + n(neckCxBot + hwNeck * 1.1) + ' 108 L' + n(neckCxBot - hwNeck * 1.1) + ' 108 Z',
@@ -530,6 +547,10 @@
             d: 'M' + n(neckCxTop - hwNeck * 0.92) + ' 54 L' + n(neckCxTop + hwNeck * 0.92) + ' 54 '
                 + 'L' + n(neckCxBot + hwNeck * 1.1) + ' 108 L' + n(neckCxBot - hwNeck * 1.1) + ' 108 Z',
             fill: 'url(#suitDepthGrad)'
+        }, neckG);
+        el('ellipse', {
+            cx: n(neckCxTop), cy: 54, rx: n(hwNeck * 0.92), ry: 5.5,
+            fill: '#dfd7c5', stroke: 'rgba(0,0,0,0.14)', 'stroke-width': 0.8
         }, neckG);
 
         // Coat Silhouette Body Envelope with smooth chest -> waist lumbar hollow -> natural seat curve
@@ -1119,6 +1140,60 @@
             var isMatch = buttons[i].getAttribute(matchAttr) === matchValue;
             buttons[i].classList.toggle('is-active', isMatch);
         }
+        var wheel = root.querySelector('[data-color-wheel="' + control + '"]');
+        if (wheel) {
+            var wrap = wheel.closest('.studio-wheel-swatch');
+            if (wrap) wrap.classList.remove('is-active');
+        }
+    }
+
+    function applyWheelSelection(input) {
+        var control = input.getAttribute('data-color-wheel');
+        var hex = (input.value || '#7c1722').toLowerCase();
+        if (!control) return;
+
+        setCustomLookTitle();
+
+        var label = 'Custom (' + hex.toUpperCase() + ')';
+        var buttons = root.querySelectorAll('[data-control="' + control + '"]');
+        for (var i = 0; i < buttons.length; i++) {
+            buttons[i].classList.remove('is-active');
+        }
+        var wrap = input.closest('.studio-wheel-swatch');
+        if (wrap) {
+            wrap.classList.add('is-active');
+            wrap.style.setProperty('--wheel-picked', hex);
+        }
+
+        if (control === 'coatColor') {
+            state.coatColor = {
+                name: label,
+                hex: hex,
+                shade: shadeColor(hex, 0.72),
+                lapel: liftColor(hex, 18)
+            };
+        } else if (control === 'shirtColor') {
+            state.shirtColor = {
+                name: label,
+                hex: hex,
+                shade: shadeColor(hex, 0.85)
+            };
+        } else if (control === 'vestColor') {
+            state.vestColor = { name: label, hex: hex };
+        } else if (control === 'trouserColor') {
+            state.trouserColor = { name: label, hex: hex };
+        } else if (control === 'tieColor') {
+            state.tieColor = { name: label, hex: hex };
+        } else if (control === 'squareColor') {
+            state.squareColor = { name: label, hex: hex };
+        } else if (control === 'shoeColor') {
+            state.shoeColor = {
+                name: label,
+                hex: hex,
+                sole: shadeColor(hex, 0.55),
+                highlight: liftColor(hex, 42)
+            };
+        }
     }
 
     function selectControlByName(control, name) {
@@ -1370,6 +1445,16 @@
             animateToAngle(Number(angleBtn.getAttribute('data-angle')));
         }
     });
+
+    function onWheelEvent(evt) {
+        var wheel = evt.target && evt.target.closest ? evt.target.closest('[data-color-wheel]') : null;
+        if (wheel && root.contains(wheel)) {
+            applyWheelSelection(wheel);
+            renderMannequin();
+        }
+    }
+    root.addEventListener('input', onWheelEvent);
+    root.addEventListener('change', onWheelEvent);
 
     if (els.vestToggle) {
         els.vestToggle.addEventListener('change', function () {

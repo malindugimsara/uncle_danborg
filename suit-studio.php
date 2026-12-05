@@ -222,6 +222,14 @@ $presets = [
 $coatHexByName = array_column($coatColors, 'hex', 'name');
 $tieHexByName  = array_column($tieColors, 'hex', 'name');
 
+$renderColorWheel = static function (string $control, string $defaultHex, string $label): string {
+    return '<label class="studio-swatch studio-wheel-swatch" title="Pick custom ' . e(strtolower($label)) . '">'
+        . '<input type="color" class="studio-wheel-input" data-color-wheel="' . e($control) . '" value="' . e($defaultHex) . '" aria-label="Custom ' . e($label) . '" />'
+        . '<span class="studio-swatch-dot is-wheel"></span>'
+        . '<span class="studio-wheel-plus" aria-hidden="true">+</span>'
+        . '</label>';
+};
+
 require_once __DIR__ . '/includes/header.php';
 
 $bannerConfig = [
@@ -459,6 +467,7 @@ require __DIR__ . '/includes/page-banner.php';
                                     <span class="studio-swatch-dot" style="background: <?= e($color['hex']) ?>;"></span>
                                 </button>
                             <?php endforeach; ?>
+                            <?= $renderColorWheel('coatColor', '#7c1722', 'Coat Fabric Colour') ?>
                         </div>
                     </div>
                 </div>
@@ -484,6 +493,7 @@ require __DIR__ . '/includes/page-banner.php';
                                     <span class="studio-swatch-dot" style="background: <?= e($color['hex']) ?>;"></span>
                                 </button>
                             <?php endforeach; ?>
+                            <?= $renderColorWheel('shirtColor', '#f8f9fb', 'Dress Shirt Colour') ?>
                         </div>
                     </div>
 
@@ -517,6 +527,7 @@ require __DIR__ . '/includes/page-banner.php';
                                             style="<?= $color['hex'] !== 'match' ? 'background:' . e($color['hex']) . ';' : '' ?>"></span>
                                     </button>
                                 <?php endforeach; ?>
+                                <?= $renderColorWheel('vestColor', '#17181d', 'Waistcoat Colour') ?>
                             </div>
                         </div>
                     </div>
@@ -544,6 +555,7 @@ require __DIR__ . '/includes/page-banner.php';
                                         style="<?= $color['hex'] !== 'match' ? 'background:' . e($color['hex']) . ';' : '' ?>"></span>
                                 </button>
                             <?php endforeach; ?>
+                            <?= $renderColorWheel('trouserColor', '#141519', 'Trousers Colour') ?>
                         </div>
                     </div>
 
@@ -581,6 +593,7 @@ require __DIR__ . '/includes/page-banner.php';
                                     <span class="studio-swatch-dot" style="background: <?= e($color['hex']) ?>;"></span>
                                 </button>
                             <?php endforeach; ?>
+                            <?= $renderColorWheel('tieColor', '#b91c2b', 'Tie or Bow Tie Colour') ?>
                         </div>
                     </div>
 
@@ -604,6 +617,7 @@ require __DIR__ . '/includes/page-banner.php';
                                         style="<?= $color['hex'] !== 'none' ? 'background:' . e($color['hex']) . ';' : '' ?>"></span>
                                 </button>
                             <?php endforeach; ?>
+                            <?= $renderColorWheel('squareColor', '#f8f9fb', 'Pocket Square Colour') ?>
                         </div>
                     </div>
                 </div>
@@ -630,6 +644,7 @@ require __DIR__ . '/includes/page-banner.php';
                                     <span class="studio-swatch-dot" style="background: <?= e($color['hex']) ?>;"></span>
                                 </button>
                             <?php endforeach; ?>
+                            <?= $renderColorWheel('shoeColor', '#131418', 'Dress Shoes & Belt Colour') ?>
                         </div>
                     </div>
 

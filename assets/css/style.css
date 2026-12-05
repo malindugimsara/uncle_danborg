@@ -5644,6 +5644,65 @@ textarea.form-control {
     background: linear-gradient(135deg, #18181f 44%, #c81e2b 48%, #c81e2b 52%, #18181f 56%);
 }
 
+/* Interactive Color Wheel Medallion */
+.studio-wheel-swatch {
+    position: relative;
+}
+
+.studio-wheel-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 3;
+    border: 0;
+    padding: 0;
+}
+
+.studio-swatch-dot.is-wheel {
+    background: conic-gradient(
+        from 0deg,
+        #e11d48,
+        #f97316,
+        #eab308,
+        #22c55e,
+        #06b6d4,
+        #3b82f6,
+        #8b5cf6,
+        #ec4899,
+        #e11d48
+    );
+}
+
+.studio-swatch-dot.is-wheel::after {
+    background: radial-gradient(circle, rgba(16, 16, 22, 0.92) 0 42%, transparent 45%);
+}
+
+.studio-wheel-swatch.is-active .studio-swatch-dot.is-wheel::after {
+    background: radial-gradient(circle, var(--wheel-picked, #7c1722) 0 44%, transparent 47%);
+}
+
+.studio-wheel-plus {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    color: #ffffff;
+    pointer-events: none;
+    z-index: 2;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+.studio-wheel-swatch.is-active .studio-wheel-plus {
+    opacity: 0;
+}
+
 .studio-pill-row {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
