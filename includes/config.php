@@ -3,7 +3,7 @@
 /**
  * Uncle Danborg Tailoring (Pvt) Ltd - Site Configuration & Shared Content
  *
- * Update contact email, team members, customer reviews, or gallery items here.
+ * Update contact email, customer reviews, or fallback content here.
  * Replacing generated photos with real shop photos only requires swapping the
  * image files inside assets/images/ (or updating paths below).
  */
@@ -151,7 +151,6 @@ function get_db_connection(): ?PDO
 }
 
 define('SITE_NAME', 'Uncle Danborg Tailoring (Pvt) Ltd');
-define('BRAND_SHORT', 'Uncle Danborg');
 define('BRAND_TAGLINE', 'Tailored Perfection, Every Time.');
 
 // Verified business details (update anytime)
@@ -285,22 +284,6 @@ function get_main_services(): array
 }
 
 /**
- * Default lookbook creations used for seeding and offline fallback.
- */
-function get_default_gallery_items(): array
-{
-    return [];
-}
-
-/**
- * Default customer highlights (empty — only CMS-uploaded items are shown).
- */
-function get_default_customer_highlights(): array
-{
-    return [];
-}
-
-/**
  * Portfolio & Gallery items fetched from MySQL with multi-image event support.
  */
 function get_gallery_items(string $sectionType = 'lookbook'): array
@@ -355,7 +338,7 @@ function get_gallery_items(string $sectionType = 'lookbook'): array
         }
     }
 
-    return $sectionType === 'highlight' ? get_default_customer_highlights() : get_default_gallery_items();
+    return [];
 }
 
 /**

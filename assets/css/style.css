@@ -368,27 +368,6 @@ button, input, textarea {
     border-color: rgba(154, 24, 34, 0.9);
 }
 
-/* Optional High-Contrast Monochrome White CTA */
-.btn-white {
-    background: #ffffff;
-    border-color: #ffffff;
-    color: #09090b;
-}
-
-.btn-white .btn-icon-box {
-    background: #09090b;
-    color: #fff;
-}
-
-.btn-white::before {
-    background: #e4e4e7;
-}
-
-.btn-white:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 26px -8px rgba(255, 255, 255, 0.28);
-}
-
 .btn-icon {
     width: 17px;
     height: 17px;
@@ -2169,18 +2148,6 @@ button, input, textarea {
     line-height: 1.6;
 }
 
-.cards-grid-2 {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-}
-
-@media (min-width: 768px) {
-    .cards-grid-2 {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
 /* Interactive Mission & Vision Showcase (Option 3) */
 .purpose-showcase {
     display: grid;
@@ -2445,127 +2412,6 @@ button, input, textarea {
     font-size: 0.92rem;
     color: var(--text-secondary);
     line-height: 1.65;
-}
-
-/* Upgraded Team Cards */
-.team-card {
-    position: relative;
-    background-color: #141418;
-    background-image: repeating-linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.012) 0px,
-        rgba(255, 255, 255, 0.012) 1px,
-        transparent 1px,
-        transparent 10px
-    );
-    border: 1px solid var(--border-subtle);
-    border-radius: 4px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
-}
-
-.team-card::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 2px;
-    background: var(--accent-red);
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.team-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--border-red);
-    box-shadow: 0 20px 40px -18px rgba(227, 30, 36, 0.34);
-}
-
-.team-card:hover::after {
-    transform: scaleX(1);
-}
-
-.team-media {
-    position: relative;
-    overflow: hidden;
-    aspect-ratio: 4 / 4;
-    background: #0b0b0e;
-}
-
-.team-media::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        180deg,
-        rgba(20, 20, 24, 0) 58%,
-        rgba(20, 20, 24, 0.85) 90%,
-        #141418 100%
-    );
-    pointer-events: none;
-}
-
-.team-photo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
-    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.team-card:hover .team-photo {
-    transform: scale(1.05);
-}
-
-.team-badge {
-    position: absolute;
-    top: 0.9rem;
-    right: 0.9rem;
-    z-index: 2;
-    padding: 0.28rem 0.7rem;
-    background: rgba(9, 9, 11, 0.78);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-left: 2px solid var(--accent-red);
-    border-radius: 2px;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #ffffff;
-}
-
-.team-body {
-    padding: 0.5rem 1.75rem 1.85rem;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-}
-
-.team-role {
-    font-size: 0.76rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent-red);
-    padding-bottom: 0.75rem;
-    border-bottom: 1px dashed rgba(255, 255, 255, 0.14);
-}
-
-.team-body h3 {
-    font-family: var(--font-display);
-    font-size: 1.55rem;
-    margin: 0.85rem 0 0.5rem;
-}
-
-.team-body p {
-    font-size: 0.92rem;
-    color: var(--text-secondary);
 }
 
 /* ==========================================================================
@@ -4369,28 +4215,6 @@ textarea.form-control {
     font-weight: 500;
 }
 
-.back-to-top {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.38rem 0.75rem;
-    background: #141418;
-    border: 1px solid var(--border-strong);
-    border-radius: 2px;
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-primary);
-    transition: all var(--transition);
-}
-
-.back-to-top:hover {
-    background: #C81E2B;
-    border-color: #C81E2B;
-    color: #ffffff;
-}
-
 /* ==========================================================================
    Lightbox Modal
    ========================================================================== */
@@ -4714,12 +4538,10 @@ textarea.form-control {
    ========================================================================== */
 .split-grid .section-subtitle,
 .split-grid p:not(.eyebrow),
-.info-panel p,
 .service-card p,
 .value-card p,
 .craft-card p,
 .review-quote,
-.team-body p,
 .purpose-lead,
 .post-content p,
 .blog-featured-body p,
@@ -4922,7 +4744,6 @@ textarea.form-control {
         padding-top: 3rem;
     }
 
-    .info-panel,
     .contact-card {
         padding: 1.4rem;
     }
