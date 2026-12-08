@@ -53,7 +53,7 @@ function uploadGalleryImageFile(array $file, ?string &$errorMsg = null): ?string
 
     $targetDir = '../uploads/gallery/';
     if (!is_dir($targetDir)) {
-        @mkdir($targetDir, 0777, true);
+        @mkdir($targetDir, 0755, true);
     }
 
     $fileName = 'ud_gal_' . time() . '_' . rand(1000, 9999) . '.' . $ext;

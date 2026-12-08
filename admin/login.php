@@ -18,8 +18,8 @@ if (isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in'] === true
 $error = '';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $username = trim($_POST['username']);
-    $entered_password = $_POST['password'];
+    $username = trim((string) ($_POST['username'] ?? ''));
+    $entered_password = (string) ($_POST['password'] ?? '');
 
     if (!empty($username) && !empty($entered_password)) {
         // PDO syntax: execute() athulata array ekak widiyata parameters denawa

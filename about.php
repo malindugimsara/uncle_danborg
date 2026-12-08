@@ -7,23 +7,6 @@ $pageMeta = [
 ];
 require_once __DIR__ . '/includes/header.php';
 
-$teamMembers = [
-    [
-        'name'  => 'Master Tailor & Founder',
-        'role'  => 'Bespoke Pattern & Suit Specialist',
-        'badge' => 'Lead Cutter',
-        'photo' => 'assets/images/team/team-1.jpg',
-        'bio'   => 'Leads every custom measurement and jacket construction with decades of hands-on Sri Lankan tailoring mastery and an uncompromising eye for fit.',
-    ],
-    [
-        'name'  => 'Design & Styling Lead',
-        'role'  => 'Fabrics, Rentals & Bridal/Formal Consultation',
-        'badge' => 'Style Advisor',
-        'photo' => 'assets/images/team/team-2.jpg',
-        'bio'   => 'Guides clients through fabric pairing, wedding rental coordination, and color-matched accessories so every ensemble looks cohesive.',
-    ],
-];
-
 $coreValues = [
     [
         'icon'  => 'scissors',
@@ -76,7 +59,7 @@ $bannerConfig = [
     'eyebrow'     => 'Who We Are',
     'title'       => 'Trusted Craftsmanship, Red & Black Identity',
     'description' => 'Uncle Danborg Tailoring (Pvt) Ltd is built on one promise: making every client feel composed, confident, and impeccably dressed.',
-    'bgImage'     => 'assets/images/about-story.jpg',
+    'bgImage'     => 'assets/images/about-story.webp',
 ];
 require __DIR__ . '/includes/page-banner.php';
 ?>
@@ -259,34 +242,39 @@ require __DIR__ . '/includes/page-banner.php';
     </div>
 </section>
 
-<!-- Meet the Team Section -->
-<section class="section-pad" id="team">
-    <div class="container">
-        <div class="section-header center reveal">
-            <span class="eyebrow">The Craftspeople</span>
-            <h2 class="section-title">Meet the Team</h2>
-            <p class="section-subtitle">
-                Behind every finished garment is a dedicated team of cutters, tailors, and styling advisors.
-            </p>
-        </div>
-
-        <div class="cards-grid-2" style="max-width: 880px; margin: 0 auto;">
-            <?php foreach ($teamMembers as $member): ?>
-                <article class="team-card reveal">
-                    <div class="team-media">
-                        <img src="<?= e($member['photo']) ?>" alt="<?= e($member['name']) ?>" class="team-photo">
-                        <span class="team-badge"><?= e($member['badge']) ?></span>
-                    </div>
-                    <div class="team-body">
-                        <span class="team-role"><?= e($member['role']) ?></span>
-                        <h3><?= e($member['name']) ?></h3>
-                        <p><?= e($member['bio']) ?></p>
-                    </div>
-                </article>
-            <?php endforeach; ?>
-        </div>
-    </div>
-</section>
+<!-- About FAQ Section -->
+<?php
+$faqConfig = [
+    'id'       => 'faq',
+    'eyebrow'  => 'Common Questions',
+    'title'    => 'Frequently Asked Questions',
+    'subtitle' => 'Everything you need to know about our Piliyandala atelier, craftsmanship, fittings, and services.',
+    'altBg'    => false,
+    'items'    => [
+        [
+            'q' => 'What sets Uncle Danborg Tailoring ("1st Selection") apart from regular tailors?',
+            'a' => 'Every garment is hand-chalked, cut, stitched, and steam-pressed in-house at our Piliyandala atelier—never outsourced. We draft each pattern to your exact posture and help you choose breathable fabrics suited to Sri Lanka’s climate.',
+        ],
+        [
+            'q' => 'Do you offer both custom tailoring and formalwear rentals?',
+            'a' => 'Yes. Under one roof we craft bespoke suits, shirts, and blazers alongside a curated collection of wedding tuxedos, formal suits, and matching accessories available for hire.',
+        ],
+        [
+            'q' => 'Can I preview suit colors and combinations before visiting the showroom?',
+            'a' => 'Absolutely. Try our interactive 360° Suit Studio right on our website to mix and match jacket colors, lapels, waistcoats, shirts, ties, and shoes, then send your finished look directly to us via WhatsApp or the booking form.',
+        ],
+        [
+            'q' => 'How many fittings are needed for a bespoke suit?',
+            'a' => 'Most custom suits require two visits after your initial measurement session: a trial fitting to fine-tune the shoulders, waist shape, and trouser break, followed by your final steam-pressed collection.',
+        ],
+        [
+            'q' => 'Where is your showroom located and when are you open?',
+            'a' => 'Our showroom is located along Moratuwa – Piliyandala Road in Piliyandala and is open daily from 8:30 AM to 8:30 PM. Walk-ins are always welcome, and advance appointments are available for weddings and group fittings.',
+        ],
+    ],
+];
+require __DIR__ . '/includes/faq.php';
+?>
 
 <!-- CTA Section -->
 <?php

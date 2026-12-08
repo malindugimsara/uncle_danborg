@@ -31,6 +31,11 @@ require __DIR__ . '/includes/page-banner.php';
         </div>
 
         <div class="gallery-grid">
+            <?php if (empty($galleryItems)): ?>
+                <p class="section-subtitle" style="grid-column: 1 / -1; text-align: center;">
+                    New bespoke creations are being added soon. Visit our Piliyandala showroom to explore our latest collection.
+                </p>
+            <?php endif; ?>
             <?php foreach ($galleryItems as $item): ?>
                 <?php $itemImages = $item['images'] ?? [$item['image']]; ?>
                 <article class="gallery-card reveal"
@@ -68,6 +73,11 @@ require __DIR__ . '/includes/page-banner.php';
         </div>
 
         <div class="cards-grid-3">
+            <?php if (empty($customerHighlights)): ?>
+                <p class="section-subtitle" style="grid-column: 1 / -1; text-align: center;">
+                    Client highlights will be featured here soon.
+                </p>
+            <?php endif; ?>
             <?php foreach ($customerHighlights as $highlight): ?>
                 <?php $highlightImages = $highlight['images'] ?? [$highlight['image']]; ?>
                 <article class="gallery-card reveal"

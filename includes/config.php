@@ -48,6 +48,26 @@ function load_env_file(string $path): void
 
 load_env_file(dirname(__DIR__) . '/.env');
 
+date_default_timezone_set((string) (($_ENV['APP_TIMEZONE'] ?? $_SERVER['APP_TIMEZONE'] ?? getenv('APP_TIMEZONE')) ?: 'Asia/Colombo'));
+
+$appDebugFlag = strtolower((string) ($_ENV['APP_DEBUG'] ?? $_SERVER['APP_DEBUG'] ?? getenv('APP_DEBUG') ?: 'false'));
+$isDebugMode  = in_array($appDebugFlag, ['1', 'true', '(true)'], true);
+ini_set('display_errors', $isDebugMode ? '1' : '0');
+ini_set('display_startup_errors', $isDebugMode ? '1' : '0');
+ini_set('log_errors', '1');
+
+if (session_status() === PHP_SESSION_NONE && !headers_sent()) {
+    ini_set('session.cookie_httponly', '1');
+    ini_set('session.use_strict_mode', '1');
+    ini_set('session.cookie_samesite', 'Lax');
+    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || ((int) ($_SERVER['SERVER_PORT'] ?? 80) === 443)
+        || (strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https');
+    if ($isHttps) {
+        ini_set('session.cookie_secure', '1');
+    }
+}
+
 /**
  * Read an environment variable with boolean string normalization and default fallback.
  */
@@ -107,13 +127,14 @@ function get_db_connection(): ?PDO
     $attempted = true;
 
     $host   = (string) env('DB_HOST', 'localhost');
+    $port   = (string) env('DB_PORT', '3306');
     $dbname = (string) env('DB_NAME', 'uncle_danborg');
     $user   = (string) env('DB_USER', 'root');
     $pass   = (string) env('DB_PASS', '');
 
     try {
         $pdo = new PDO(
-            "mysql:host={$host};dbname={$dbname};charset=utf8mb4",
+            "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8mb4",
             $user,
             $pass,
             [
@@ -140,9 +161,8 @@ define('PHONE_SECONDARY', '+94 77 056 9675');
 define('WHATSAPP_NUMBER', '94770569675');
 define('BUSINESS_HOURS', 'Mon – Sun: 8:30 AM – 8:30 PM');
 
-// TODO: Set your official business email address when ready to wire SMTP/mail()
-define('CONTACT_EMAIL', 'info@uncledanborg.lk');
-define('ENABLE_MAIL_DISPATCH', false);
+define('CONTACT_EMAIL', (string) env('CONTACT_EMAIL', 'info@uncledanborg.lk'));
+define('ENABLE_MAIL_DISPATCH', (bool) env('ENABLE_MAIL_DISPATCH', false));
 
 // Official Social Media Links
 define('SOCIAL_FACEBOOK', 'https://web.facebook.com/p/Uncle-Danborg-100090188502076/?_rdc=1&_rdr#');
@@ -269,105 +289,15 @@ function get_main_services(): array
  */
 function get_default_gallery_items(): array
 {
-    return [
-        [
-            'category' => 'tailoring',
-            'label'    => 'Tailored Outfits',
-            'title'    => 'Midnight Black Bespoke Tuxedo',
-            'caption'  => 'Custom-fitted wool tuxedo with satin peak lapels and crimson silk pocket square.',
-            'image'    => 'assets/images/gallery/tailored-suit.jpg',
-            'images'   => ['assets/images/gallery/tailored-suit.jpg'],
-        ],
-        [
-            'category' => 'tailoring',
-            'label'    => 'Tailored Outfits',
-            'title'    => 'Master Atelier Fitting',
-            'caption'  => 'Hand-measured shoulder structure and silhouette shaping at our Piliyandala studio.',
-            'image'    => 'assets/images/services/tailoring.webp',
-            'images'   => ['assets/images/services/tailoring.webp'],
-        ],
-        [
-            'category' => 'tailoring',
-            'label'    => 'Tailored Outfits',
-            'title'    => 'Artisan Chalk & Cut',
-            'caption'  => 'Every pattern drafted individually for balanced drape and all-day comfort.',
-            'image'    => 'assets/images/hero/hero-3.jpg',
-            'images'   => ['assets/images/hero/hero-3.jpg'],
-        ],
-        [
-            'category' => 'rental',
-            'label'    => 'Clothes for Rent',
-            'title'    => 'Crimson & Black Dinner Jacket',
-            'caption'  => 'Statement formal rental jacket tailored for receptions and black-tie evenings.',
-            'image'    => 'assets/images/gallery/rental-suit.jpg',
-            'images'   => ['assets/images/gallery/rental-suit.jpg'],
-        ],
-        [
-            'category' => 'rental',
-            'label'    => 'Clothes for Rent',
-            'title'    => 'Evening Gown Collection',
-            'caption'  => 'Deep crimson and black formal wear available for weddings and special occasions.',
-            'image'    => 'assets/images/gallery/formal-dress.jpg',
-            'images'   => ['assets/images/gallery/formal-dress.jpg'],
-        ],
-        [
-            'category' => 'rental',
-            'label'    => 'Clothes for Rent',
-            'title'    => 'Curated Wedding Rack',
-            'caption'  => 'Freshly pressed tuxedos, blazers, and gowns sized and adjusted before pickup.',
-            'image'    => 'assets/images/services/rental.webp',
-            'images'   => ['assets/images/services/rental.webp'],
-        ],
-        [
-            'category' => 'accessories',
-            'label'    => 'Accessories',
-            'title'    => 'Signature Red & Black Essentials',
-            'caption'  => 'Silk neckties, bow ties, pocket squares, and full-grain leather dress belts.',
-            'image'    => 'assets/images/services/accessories.jpg',
-            'images'   => ['assets/images/services/accessories.jpg'],
-        ],
-        [
-            'category' => 'accessories',
-            'label'    => 'Accessories',
-            'title'    => 'Showroom Suit & Tie Pairings',
-            'caption'  => 'Complete ready-to-wear ensembles paired with coordinated accessories in-store.',
-            'image'    => 'assets/images/hero/hero-2.jpg',
-            'images'   => ['assets/images/hero/hero-2.jpg'],
-        ],
-    ];
+    return [];
 }
 
 /**
- * Default customer highlights used for seeding and offline fallback.
+ * Default customer highlights (empty — only CMS-uploaded items are shown).
  */
 function get_default_customer_highlights(): array
 {
-    return [
-        [
-            'category' => 'highlight',
-            'label'    => 'Client Feature',
-            'title'    => 'Wedding Reception Elegance',
-            'caption'  => 'Custom black tuxedo tailored for a Colombo wedding celebration (shared with permission).',
-            'image'    => 'assets/images/customers/customer-1.jpg',
-            'images'   => ['assets/images/customers/customer-1.jpg'],
-        ],
-        [
-            'category' => 'highlight',
-            'label'    => 'Client Feature',
-            'title'    => 'Evening Groom Portrait',
-            'caption'  => 'Midnight-black bespoke suit paired with a crimson pocket square.',
-            'image'    => 'assets/images/gallery/tailored-suit.jpg',
-            'images'   => ['assets/images/gallery/tailored-suit.jpg'],
-        ],
-        [
-            'category' => 'highlight',
-            'label'    => 'Client Feature',
-            'title'    => 'Signature Red & Black Gown',
-            'caption'  => 'Tailored formal evening attire styled for a grand Sri Lankan gala.',
-            'image'    => 'assets/images/gallery/formal-dress.jpg',
-            'images'   => ['assets/images/gallery/formal-dress.jpg'],
-        ],
-    ];
+    return [];
 }
 
 /**

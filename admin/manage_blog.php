@@ -110,7 +110,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $target_dir = "../uploads/blog/";
     if (!file_exists($target_dir)) {
-        @mkdir($target_dir, 0777, true);
+        @mkdir($target_dir, 0755, true);
     }
 
     if (isset($_POST['update_article'])) {

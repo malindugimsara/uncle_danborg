@@ -79,11 +79,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 }
             }
 
-            // Email sending can be enabled later in includes/config.php (ENABLE_MAIL_DISPATCH = true)
+            // Email sending can be enabled in .env (ENABLE_MAIL_DISPATCH=true)
             if (ENABLE_MAIL_DISPATCH) {
-                $subject = 'New Website Inquiry - ' . $formState['name'];
-                $body    = "Name: {$formState['name']}\nEmail: {$formState['email']}\nPhone: {$formState['phone']}\n\nMessage:\n{$formState['message']}";
-                $headers = "From: noreply@uncledanborg.lk\r\nReply-To: {$formState['email']}";
+                $safeName  = preg_replace('/[\r\n]+/', ' ', $formState['name']);
+                $safeEmail = preg_replace('/[\r\n]+/', '', $formState['email']);
+                $subject   = 'New Website Inquiry - ' . $safeName;
+                $body      = "Name: {$formState['name']}\nEmail: {$formState['email']}\nPhone: {$formState['phone']}\n\nMessage:\n{$formState['message']}";
+                $headers   = "From: noreply@uncledanborg.lk\r\nReply-To: {$safeEmail}\r\nContent-Type: text/plain; charset=UTF-8";
                 @mail(CONTACT_EMAIL, $subject, $body, $headers);
             }
 
